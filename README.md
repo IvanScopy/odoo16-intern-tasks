@@ -15,6 +15,465 @@
 
 ---
 
+## Ngày 3: Model Inheritance, Computed Fields, One2many, và Transient Models (Wizard)
+
+### 1. Tóm tắt ngày 3
+
+Ngày này tập trung vào **các kỹ thuật model nâng cao** để xây dựng logic nghiệp vụ phức tạp:
+
+- **Model Inheritance**: Kế thừa và mở rộng thêm fields
+- **Computed Fields**: Fields tính toán tự động (@api.depends)
+- **Write Override**: Can thiệp vào quá trình lưu dữ liệu
+- **One2many Relationships**: Quan hệ 1-N chi tiết
+- **Transient Models**: Wizard (PopUp) import dữ liệu
+- **Excel Import**: Đọc file Excel, validate, tạo bulk records
+- **Context & Command API**: Truyền dữ liệu qua action
+
+---
+
+### 2. Model Inheritance (_inherit)
+
+#### 2.1. Khái niệm
+
+**Inheritance** cho phép kế thừa từ model hiện có và **mở rộng thêm fields/methods** mà không sửa code gốc.
+
+**3 cách kế thừa:**
+
+| Loại | Cú pháp | Ý nghĩa |
+|------|---------|---------|
+| **Kế thừa bảng** | `_inherit = 'parent.model'` (không có `_name` mới) | Thêm fields vào cùng bảng của parent |
+| **Kế thừa prototype** | `_inherit = 'parent.model'` + `_name = 'child.model'` | Tạo bảng mới + kế thừa fields từ parent |
+| **Mixin** | `_name = 'parent.model'` nhiều lần | Kế thừa từ 1+ model khác |
+
+#### 2.2. Ví dụ: CrmLeadExtend
+
+```python
+class CrmLeadExtend(models.Model):
+    _name = 'crm.lead'  # ← TÊN GIỐNG MODEL GỐC
+    _inherit = 'crm.lead'
+
+    # KHÔNG tạo bảng mới, thêm vào bảng crm_lead
+    request_ids = fields.One2many(...)
+    total_request_qty = fields.Float(...)
+```
+
+**Kết quả:** Bảng `crm_lead` được mở rộng với 2 fields mới mà không thay đổi code Odoo gốc.
+
+---
+
+### 3. Computed Fields (@api.depends)
+
+#### 3.1. Khái niệm
+
+**Computed fields** là fields **không lưu trong DB** (mặc định), được **tính toán real-time** từ fields khác.
+
+```python
+total_value = fields.Float(
+    string='Giá trị',
+    compute='_compute_total_value',
+    store=True,  # ← Lưu vào DB khi lưu record
+    help='qty * unit_price'
+)
+
+@api.depends('qty', 'unit_price')
+def _compute_total_value(self):
+    for record in self:
+        record.total_value = record.qty * record.unit_price
+```
+
+**`store=True`:** Nếu True → lưu vào DB + lập index. Nếu False → tính mỗi lần gọi (rất chậm).
+
+#### 3.2. Luồng tự động
+
+Ví dụ trong `CustomerRequest`:
+
+```python
+# Field 1: product_id (user nhập)
+product_id = fields.Many2one('product.product')
+
+# Field 2: unit_price (tính từ product_id.lst_price)
+@api.depends('product_id')
+def _compute_unit_price(self):
+    for record in self:
+        if record.product_id:
+            record.unit_price = record.product_id.lst_price
+
+# Field 3: total_value (tính từ qty, unit_price)
+@api.depends('qty', 'unit_price')
+def _compute_total_value(self):
+    for record in self:
+        record.total_value = record.qty * record.unit_price
+```
+
+**Luồng:**
+1. User nhập `product_id` + `qty`
+2. Odoo trigger `_compute_unit_price()` → set `unit_price`
+3. Odoo trigger `_compute_total_value()` → set `total_value`
+4. User save → mọi cái lưu vào DB
+
+#### 3.3. Lỗi thường gặp
+
+```python
+# ❌ SAI: Quên list để @api.depends trigger
+@api.depends('request_ids')
+def _compute_total(self):
+    for record in self:
+        record.total = sum(...)  # Nếu items trong request_ids thay đổi, KO trigger
+
+# ✅ ĐÚNG:
+@api.depends('request_ids.total_value')  # ← Theo dõi field trong related records
+def _compute_total(self):
+    for record in self:
+        record.total = sum(req.total_value for req in record.request_ids)
+```
+
+---
+
+### 4. Write Method Override
+
+#### 4.1. Khái niệm
+
+Khi user **save form** → Odoo gọi `write()` method. Có thể **override** để:
+- Validate logic phức tạp
+- Cập nhật dữ liệu connect
+- Ngăn chặn thay đổi không hợp lệ
+
+#### 4.2. Ví dụ
+
+```python
+def write(self, vals):
+    if 'request_ids' in vals:  # ← Nếu user cố sửa request_ids
+        for record in self:
+            # Kiểm tra xem có thể sửa không
+            if record.type == 'opportunity' and record.probability != 0:
+                raise ValidationError(
+                    'Không thể sửa nhu cầu khi đã qua giai đoạn mới'
+                )
+    
+    return super().write(vals)  # ← Tiếp tục lưu bình thường
+```
+
+**Luồng:**
+1. User thay đổi form, click Save
+2. Odoo gọi `write({'request_ids': Command...})`
+3. Custom logic kiểm tra
+4. Nếu OK → `super().write()` để lưu DB
+5. Nếu lỗi → raise ValidationError, không lưu
+
+---
+
+### 5. One2many Relationships
+
+#### 5.1. Khái niệm
+
+**One2many (1-N):** 1 parent record có NHIỀU child records.
+
+| Chiều | Tên | Loại | Ví dụ |
+|-------|-----|------|-------|
+| Parent → Child | `parent_ids` | `One2many` | CRM Lead (1) → Requests (N) |
+| Child → Parent | `parent_id` | `Many2one` | Request (N) → Lead (1) |
+
+**Khai báo:**
+
+**Parent model:**
+```python
+class CrmLead(models.Model):
+    _inherit = 'crm.lead'
+    
+    request_ids = fields.One2many(
+        comodel_name='crm.customer.request',
+        inverse_name='opportunity_id',  # ← Field Many2one ở child
+        string='Nhu cầu của KH'
+    )
+```
+
+**Child model:**
+```python
+class CustomerRequest(models.Model):
+    _name = 'crm.customer.request'
+    
+    opportunity_id = fields.Many2one(
+        comodel_name='crm.lead',
+        required=True,
+        ondelete='cascade'  # ← Xóa Opportunity → xóa requests
+    )
+```
+
+**Odoo tự động sync:**
+- Khi thêm request mới với `opportunity_id` → tự thêm vào parent's `request_ids`
+- Khi xóa opportunity → tất cả requests cũng xóa (cascade)
+
+#### 5.2. Tính tổng từ One2many
+
+```python
+# CrmLeadExtend model
+total_request_qty = fields.Float(
+    compute='_compute_total_request_qty',
+    store=True,
+    help='Tổng số lượng sản phẩm từ tất cả nhu cầu'
+)
+
+@api.depends('request_ids.qty')
+def _compute_total_request_qty(self):
+    for record in self:
+        record.total_request_qty = sum(
+            req.qty for req in record.request_ids
+        )
+```
+
+---
+
+### 6. Transient Models (Wizard)
+
+#### 6.1. Khái niệm
+
+**Transient Model** = Model **tạm thời**, dùng để tạo **Wizard (PopUp)** nhập dữ liệu.
+
+Các đặc điểm:
+- `_transient = True` → Odoo tự xóa sau 7 ngày
+- Không có bảng vĩnh viễn
+- Được tạo cho 1 user session
+- Dùng cho import, preview, confirm,...
+
+#### 6.2. Ví dụ: CustomerRequestImportWizard
+
+```python
+class CustomerRequestImportWizard(models.TransientModel):
+    _name = 'crm.customer.request.import.wizard'
+    _description = 'Wizard import nhu cầu từ Excel'
+
+    import_file = fields.Binary(
+        string='File Excel',
+        required=True,
+        help='File .xlsx chứa dữ liệu nhu cầu'
+    )
+
+    def action_import(self):
+        # [1] Lấy parent record từ context
+        active_id = self.env.context.get('active_id')
+        opportunity = self.env['crm.lead'].browse(active_id)
+
+        # [2] Parse Excel
+        rows = self._parse_excel(self.import_file)
+
+        # [3] Validate + tạo records
+        self.env['crm.customer.request'].create(requests_to_create)
+
+        # [4] Hiển thị notification
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': 'Import thành công',
+                'message': f'Đã tạo {len(requests_to_create)} nhu cầu.',
+            }
+        }
+```
+
+**Qui trình:**
+1. User click button "Import từ Excel" trên form Opportunity
+2. Odoo mở PopUp (Wizard form)
+3. User chọn file Excel, click "Import"
+4. `action_import()` được gọi
+5. Validate + tạo bulk records
+6. Đóng PopUp, hiển thị notification
+
+---
+
+### 7. Excel Import & Validation
+
+#### 7.1. Đọc file Excel
+
+```python
+def _parse_excel(self, file_content):
+    import openpyxl
+    
+    # [1] Decode từ Base64 (Odoo lưu binary files dạng base64)
+    wb = openpyxl.load_workbook(io.BytesIO(base64.b64decode(file_content)))
+    ws = wb.active
+    
+    # [2] Lấy headers (row 1)
+    headers = [cell.value for cell in ws[1]]
+    
+    # [3] Iterate rows từ row 2
+    for row_idx, row in enumerate(ws.iter_rows(min_row=2, values_only=True), start=2):
+        if not any(cell for cell in row):  # Skip empty rows
+            continue
+        
+        record = dict(zip(headers, row))
+        records.append({
+            'product_code': record.get('Mã sản phẩm'),
+            'qty': record.get('Số lượng', 1),
+            'date_str': record.get('Ngày'),
+        })
+    
+    return records
+```
+
+#### 7.2. Validation + Error tracking
+
+```python
+errors = []
+
+for row_data in rows:
+    # Kiểm tra product tồn tại
+    product = self.env['product.product'].search(
+        [('default_code', '=', str(row_data['product_code']))],
+        limit=1
+    )
+    
+    if not product:
+        errors.append(
+            f"Dòng {row_data['row']}: Không tìm thấy "
+            f"sản phẩm '{row_data['product_code']}'"
+        )
+        continue  # ← Skip row lỗi, kiểm tra rows tiếp
+
+# Nếu có lỗi, raise hết cùng lúc
+if errors:
+    raise UserError('\n'.join(errors))
+```
+
+**Tại sao không `raise` ngay khi lỗi?**
+→ Để **collect hết errors** từ mọi rows, user thấy toàn bộ vấn đề 1 lần → fix 1 lần, thay vì fix dần.
+
+---
+
+### 8. Context & Command API
+
+#### 8.1. Context
+
+**Context** = từ điển dùng để **truyền dữ liệu** giữa các actions/wizards.
+
+```python
+# Trong wizard action_import():
+return {
+    'context': {'default_opportunity_id': self.id}
+}
+```
+
+**Wizard nhận context:**
+```python
+def action_import_requests(self):
+    return {
+        'context': {'default_opportunity_id': self.id}
+    }
+    # ← Khi wizard mở, field opportunity_id tự fill giá trị này
+```
+
+#### 8.2. Command API
+
+**Command** dùng để tạo/sửa/xóa records **liên kết** trong action.
+
+```python
+from odoo.fields import Command
+
+quotation_context = {}
+for req in self.request_ids:
+    if req.product_id:
+        order_lines.append(Command.create({
+            'product_id': req.product_id.id,
+            'product_uom_qty': req.qty,
+        }))
+
+quotation_context['default_order_line'] = order_lines
+```
+
+**Các Command phổ biến:**
+
+| Command | Ý nghĩa |
+|---------|---------|
+| `Command.create(vals)` | Tạo record mới trong related field |
+| `Command.update(id, vals)` | Sửa record có `id` |
+| `Command.delete(id)` | Xóa record có `id` |
+| `Command.link(id)` | Link record có `id` tới parent |
+| `Command.unlink(id)` | Unlink record |
+| `Command.clear()` | Xóa tất cả |
+
+---
+
+### 9. Custom Actions trong Model
+
+#### 9.1. action_new_quotation()
+
+```python
+def action_new_quotation(self):
+    self.ensure_one()  # ← Chỉ được gọi trên 1 record
+    
+    # [1] Lấy action template từ Odoo (sale_crm)
+    action = self.env["ir.actions.actions"]._for_xml_id(
+        "sale_crm.sale_action_quotation_new"
+    )
+    
+    # [2] Chuẩn bị context cho quotation form
+    quotation_context = self._prepare_opportunity_quotation_context()
+    
+    # [3] Xây dựng order_lines từ requests
+    order_lines = []
+    for req in self.request_ids:
+        if req.product_id:
+            order_lines.append(Command.create({
+                'product_id': req.product_id.id,
+                'product_uom_qty': req.qty,
+            }))
+    
+    # [4] Đặt default values
+    quotation_context['default_order_line'] = order_lines
+    quotation_context['search_default_opportunity_id'] = self.id
+    
+    # [5] Cập nhật action context + return
+    action['context'] = quotation_context
+    return action
+```
+
+**Lợi ích:**
+- User click button → Sales order form tự fill sản phẩm + số lượng từ requests
+- Tiết kiệm thời gian không phải nhập lại
+
+#### 9.2. action_import_requests()
+
+```python
+def action_import_requests(self):
+    self.ensure_one()
+    return {
+        'name': 'Import nhu cầu từ Excel',
+        'type': 'ir.actions.act_window',
+        'res_model': 'crm.customer.request.import.wizard',
+        'view_mode': 'form',
+        'target': 'new',  # ← PopUp mode
+        'context': {'default_opportunity_id': self.id}
+    }
+```
+
+**`target='new'`** = mở dạng PopUp modal, không full screen.
+
+---
+
+### 10. Các lỗi phổ biến & cách fix
+
+| Vấn đề | Nguyên nhân | Fix |
+|--------|-----------|-----|
+| Computed field không update | Quên `@api.depends` hoặc list sai field | Thêm `@api.depends('field_name')` |
+| One2many không sync | Quên `inverse_name` | Thêm `inverse_name='parent_id'` vào Many2one |
+| Wizard không nhận context | Quân context dict structure | Dùng đúng format `'default_field': value` |
+| Write override không trigger | Forgot `super().write()` | Phải gọi `return super().write(vals)` |
+| Excel import chậm | Import 1 record/lần | Dùng `create([list of dicts])` bulk |
+
+---
+
+### 11. Kết quả đạt được ngày 3
+
+✅ Kế thừa model mà không thay đổi code gốc  
+✅ Tính toán fields tự động từ fields khác  
+✅ Kiểm soát quá trình lưu dữ liệu qua write()  
+✅ Thiết kế quan hệ 1-N (One2many) đúng cách  
+✅ Tạo Wizard (PopUp) nhập dữ liệu  
+✅ Đọc + validate + import file Excel bulk  
+✅ Truyền dữ liệu giữa form/wizard qua context + Command API  
+✅ Tạo custom actions tích hợp giữa modules
+
+---
+
 ## Ngày 2: ORM, Model, View và XML trong Odoo
 
 ### 1. Cấu trúc module Poll
