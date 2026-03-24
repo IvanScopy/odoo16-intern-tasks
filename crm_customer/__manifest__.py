@@ -29,11 +29,11 @@
 
     # always loaded
     'data': [
-        # 'security/ir.model.access.csv',
-        'views/crm_request_views.xml',
+        'security/ir.model.access.csv',
+        'views/crm_customer_request_views.xml',
+        'views/import_wizard_view.xml',
         'views/crm_lead_inherit_views.xml',
         'views/menus.xml',
-        'views/import_wizard_views.xml',
     ],
 
 }

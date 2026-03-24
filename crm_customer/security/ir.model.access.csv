@@ -1,2 +1,3 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_crm_customer_crm_customer,crm_customer.crm_customer,model_crm_customer_crm_customer,base.group_user,1,1,1,1
+access_crm_customer_request,crm.customer.request,model_crm_customer_request,base.group_user,1,1,1,1
+access_crm_customer_request_wizard,crm.customer.request.import.wizard,model_crm_customer_request_import_wizard,base.group_user,1,1,1,1

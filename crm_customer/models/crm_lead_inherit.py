@@ -30,7 +30,7 @@ class CrmLeadExtend(models.Model):
     @api.depends('request_ids.qty')
     def _compute_total_request_qty(self):
         for record in self:
-            record.total_request_total_qty = sum (req.qty for req in record.request_ids)
+            record.total_request_qty = sum(req.qty for req in record.request_ids)
     
     @api.depends('request_ids.total_value')
     def _compute_request_total_value(self):
@@ -46,7 +46,7 @@ class CrmLeadExtend(models.Model):
     def action_new_quotation(self):
         self.ensure_one()
         action = self.env["ir.actions.actions"]._for_xml_id(
-            "sale_crm.sale_action_quotation_new"
+            "sale_crm.sale_action_quotations_new"
         )
 
         quotation_context = self._prepare_opportunity_quotation_context()

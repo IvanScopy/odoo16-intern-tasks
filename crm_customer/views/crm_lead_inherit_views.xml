@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_crm_lead_form_inherit_requests" model="ir.ui.view">
+        <field name="name">crm.lead.form.inherit.requests</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//notebook" position="inside">
+                <page name="customer_requests" string="Nhu cầu khách hàng">
+                    <div class="oe_button_box" name="request_button_box">
+                        <button
+                            name="%(action_crm_customer_request_import_wizard)d"
+                            type="action"
+                            string="Import Excel"
+                            class="oe_highlight"
+                            icon="fa-upload"
+                            context="{'default_opportunity_id': active_id}"/>
+                    </div>
+                    <field name="request_ids" mode="tree" context="{'default_opportunity_id': active_id}">
+                        <tree create="true" delete="true" edit="true">
+                            <field name="product_id" options="{'no_open': True}" />
+                            <field name="date" />
+                            <field name="qty" />
+                            <field name="name" />
+                            <field name="unit_price" readonly="1" force_save="1" />
+                            <field name="total_value" readonly="1" force_save="1" />
+                        </tree>
+                        <form>
+                            <sheet>
+                                <group>
+                                    <field name="product_id" options="{'no_open': True}"/>
+                                    <field name="date"/>
+                                    <field name="qty"/>
+                                    <field name="name"/>
+                                    <field name="unit_price" readonly="1" force_save="1"/>
+                                    <field name="total_value" readonly="1" force_save="1"/>
+                                </group>
+                            </sheet>
+                        </form>
+                    </field>
+
+                    <group col="4" string="Tổng hợp">
+                        <field name="total_request_qty" readonly="1" force_save="1" />
+                        <field name="request_total_value" readonly="1" force_save="1" />
+                    </group>
+                </page>
+            </xpath>
+
+            <xpath expr="//group[@name='opportunity_partner']" position="inside">
+                <field name="total_request_qty" readonly="1" force_save="1" />
+                <field name="request_total_value" readonly="1" force_save="1" />
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

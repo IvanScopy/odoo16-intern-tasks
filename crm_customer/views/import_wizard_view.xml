@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_crm_customer_request_import_wizard" model="ir.ui.view">
+        <field name="name">crm.customer.request.import.wizard</field>
+        <field name="model">crm.customer.request.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import nhu cầu từ Excel">
+                <sheet>
+                    <group>
+                        <group >
+                            <field name="import_file" widget="binary" filename="import_filename" />
+                            <field name="import_filename" invisible="1" />
+                        </group>
+                        <group>
+                            <p class="oe_grey">
+                                Hướng dẫn:
+                                <br/>- File: định dạng .xlsx
+                                <br/>- Cột: Mã sản phẩm, Số lượng, Ngày (YYYY-MM-DD), Mô tả
+                                <br/>- Dòng 1: header
+                                <br/>- Từ dòng 2: dữ liệu
+                            </p>
+                        </group>
+                    </group>
+                </sheet>
+                    <footer>
+                        <button name="action_import" string="Import" type="object"
+                            class="oe_highlight"/>
+                        <button string="Hủy" class="oe_link" special="cancel"/>
+                    </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_crm_customer_request_import_wizard" model="ir.actions.act_window">
+        <field name="name">Import nhu cầu từ Excel</field>
+        <field name="res_model">crm.customer.request.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

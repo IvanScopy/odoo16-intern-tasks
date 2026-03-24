@@ -1,20 +1,22 @@
 import base64
-import io 
+import io
 from datetime import datetime
 
-from odoo import models, fields, api 
+from odoo import models, fields, api
 from odoo.exceptions import UserError
 from odoo.fields import Command
 
+
 class CustomerRequestImportWizard(models.TransientModel):
-    _name=''
-    _description = ''
+    _name = 'crm.customer.request.import.wizard'
+    _description = 'Import nhu cầu KH từ file Excel'
 
     import_file = fields.Binary(
         string='File Excel',
         required=True,
-        help='File .xlsx.'
+        help='File .xlsx. Các cột: Mã sản phẩm, Số lượng, Ngày (YYYY-MM-DD), Mô tả'
     )
+    import_filename = fields.Char(string='Filename')
 
     def _parse_excel(self, file_content):
         try:
@@ -78,8 +80,8 @@ class CustomerRequestImportWizard(models.TransientModel):
                 if isinstance(row_data['date_str'], str):
                     for fmt in ('%Y-%m-%d', '%d/%m/%Y'):
                         try:
-                            request_date = datetime.strftime(
-                                row_data['date_str'],fmt
+                            request_date = datetime.strptime(
+                                row_data['date_str'], fmt
                             ).date()
                             break
                         except ValueError:

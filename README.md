@@ -805,3 +805,33 @@ def action_import_requests(self):
 ✅ Tạo custom actions tích hợp giữa modules
 
 ---
+
+## Ngày 4: Module crm_customer — Kết quả
+
+**Module quản lý nhu cầu khách hàng CRM**, tích hợp vào Odoo.
+
+### Kết quả đạt được
+
+**Models:**
+- `crm.customer.request` — Bảng lưu nhu cầu khách hàng (sản phẩm, số lượng, ngày, mô tả)
+- `crm.lead` mở rộng — Thêm tab "Nhu cầu khách hàng", computed fields tổng hợp
+- `crm.customer.request.import.wizard` — Wizard popup import Excel
+
+**Tính năng:**
+- Tab "Nhu cầu khách hàng" nhúng trong form CRM Lead/Opportunity
+- Computed fields: đơn giá (từ sản phẩm), tổng giá trị, tổng số lượng
+- Validate: không cho sửa nhu cầu khi opportunity đã qua giai đoạn mới
+- Import Excel: đọc file `.xlsx`, validate từng dòng, tạo bulk records
+- Button "Tạo báo giá": tạo Sales Order từ danh sách nhu cầu
+- REST API endpoint: `POST /api/crm/lead` — tạo Lead từ bên ngoài
+
+**Security:**
+- `ir.model.access.csv` cấp quyền CRUD cho `base.group_user` trên 2 models
+
+**Views:**
+- Tree/Form view cho `crm.customer.request` (edit + readonly)
+- Form view mở rộng `crm.lead` (xpath mở rộng)
+- Wizard form import Excel
+- Menu "Quản lý nhu cầu" trong CRM menu
+
+---
