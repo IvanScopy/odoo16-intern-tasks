@@ -4,7 +4,7 @@ milestone: v1.0
 milestone_name: milestone
 status: Phase complete — ready for verification
 stopped_at: Completed 04-01-PLAN.md
-last_updated: "2026-03-25T09:55:00.895Z"
+last_updated: "2026-03-25T09:55:01.144Z"
 progress:
   total_phases: 5
   completed_phases: 3
@@ -73,6 +73,8 @@ Recent decisions affecting current work:
 - [Phase 01]: Approver resolution: department_id.manager_id.user_id via @api.onchange
 - [Phase 04]: Bound Chi tiết yêu cầu submenu to dedicated read-only tree view via explicit view_id.
 - [Phase 04]: Registered phase 04-01 menu and line view XML files in manifest while preserving existing load entries.
+- [Phase 04]: Bind detail submenu action to dedicated read-only tree view via explicit view_id.
+- [Phase 04]: Register menu and line views in manifest while preserving existing security and wizard entries.
 - [Phase 04]: Bind detail submenu action to dedicated read-only tree view via explicit view_id.
 - [Phase 04]: Register menu and line views in manifest while preserving existing security and wizard entries.
 
