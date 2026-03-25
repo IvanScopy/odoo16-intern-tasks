@@ -45,6 +45,20 @@ class PurchaseRequest(models.Model):
         string='Ngay phe duyet',
         copy=False,
     )
+    rejection_reason = fields.Text(
+        string='Ly do tu choi',
+        copy=False,
+    )
+    rejecter_id = fields.Many2one(
+        comodel_name='res.users',
+        string='Nguoi tu choi',
+        copy=False,
+        index=True,
+    )
+    date_reject = fields.Date(
+        string='Ngay tu choi',
+        copy=False,
+    )
     description = fields.Text(
         string='Mo ta',
     )
@@ -103,3 +117,46 @@ class PurchaseRequest(models.Model):
             if rec.state != 'draft':
                 raise UserError('Ban khong duoc phep xoa o trang thai khac du thao.')
         return super().unlink()
+
+    def action_submit(self):
+        for rec in self:
+            if rec.state != 'draft':
+                raise UserError('Chi co the gui yeu cau tu trang thai du thao.')
+            rec.state = 'wait'
+
+    def action_return_to_draft(self):
+        for rec in self:
+            if rec.state != 'wait':
+                raise UserError('Chi co the tra ve du thao tu trang thai cho phe duyet.')
+            rec.state = 'draft'
+
+    def action_approve(self):
+        for rec in self:
+            if not self.env.user.has_group('purchase_request_custom.manager'):
+                raise UserError('Chi quan ly moi co the phe duyet yeu cau.')
+            if rec.state != 'wait':
+                raise UserError('Chi co the phe duyet tu trang thai cho phe duyet.')
+            rec.state = 'approved'
+            rec.date_approve = fields.Date.today()
+
+    def action_reject(self):
+        for rec in self:
+            if not self.env.user.has_group('purchase_request_custom.manager'):
+                raise UserError('Chi quan ly moi co the tu choi yeu cau.')
+            if rec.state != 'wait':
+                raise UserError('Chi co the tu choi tu trang thai cho phe duyet.')
+        return {
+            'name': 'Tu choi yeu cau',
+            'type': 'ir.actions.act_window',
+            'res_model': 'purchase.request.reject.wizard',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {'default_request_id': self.id},
+        }
+
+    def action_do_reject(self, reason):
+        for rec in self:
+            rec.state = 'cancel'
+            rec.rejection_reason = reason
+            rec.rejecter_id = self.env.user
+            rec.date_reject = fields.Date.today()
