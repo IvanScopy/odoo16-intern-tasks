@@ -1,4 +1,5 @@
 from odoo import models, fields, api
+from odoo.exceptions import UserError
 
 
 class PurchaseRequestLine(models.Model):
@@ -80,3 +81,28 @@ class PurchaseRequestLine(models.Model):
         else:
             self.uom_id = False
             self.price_unit = 0.0
+
+    @api.model
+    def create(self, vals):
+        parent = self.env['purchase.request'].browse(vals.get('request_id'))
+        if parent and parent.state != 'draft':
+            raise UserError('Chi co the them dong chi tiet khi o trang thai du thao.')
+        return super().create(vals)
+
+    def unlink(self):
+        for rec in self:
+            if rec.request_id.state != 'draft':
+                raise UserError('Chi co the xoa dong chi tiet khi o trang thai du thao.')
+        return super().unlink()
+
+    def write(self, vals):
+        for rec in self:
+            parent_state = rec.request_id.state
+            if parent_state == 'wait':
+                if not self.env.user.has_group('purchase_request_custom.manager'):
+                    raise UserError('Chi thanh vien khong the sua dong chi tiet khi dang cho phe duyet.')
+                if any(f not in ('qty_approve',) for f in vals):
+                    raise UserError('Chi duoc sua so luong phe duyet trong trang thai cho phe duyet.')
+            elif parent_state not in ('draft',):
+                raise UserError('Chi duoc sua dong chi tiet khi o trang thai du thao.')
+        return super().write(vals)
