@@ -44,8 +44,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Views & UX
 
-- [ ] **VIEW-01**: Có menu gốc “Quản lý yêu cầu mua hàng” và 2 submenu đúng PRD.
-- [ ] **VIEW-02**: Submenu “Chi tiết yêu cầu” hiển thị list `purchase.request.line` ở chế độ không cho create/edit/delete trực tiếp.
+- [x] **VIEW-01**: Có menu gốc “Quản lý yêu cầu mua hàng” và 2 submenu đúng PRD.
+- [x] **VIEW-02**: Submenu “Chi tiết yêu cầu” hiển thị list `purchase.request.line` ở chế độ không cho create/edit/delete trực tiếp.
 - [ ] **VIEW-03**: Form `purchase.request` hiển thị `state` bằng statusbar ở header.
 - [ ] **VIEW-04**: Các trường Many2one chính trên form được cấu hình `no_create`, `no_create_edit`, `no_open`.
 - [ ] **VIEW-05**: Tree `request_line_ids` editable inline (`editable="bottom"`) đúng phạm vi cho phép theo trạng thái.
@@ -124,8 +124,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | LINE-04 | Phase 3 | Pending |
 | LINE-05 | Phase 3 | Pending |
 | LINE-06 | Phase 3 | Pending |
-| VIEW-01 | Phase 4 | Pending |
-| VIEW-02 | Phase 4 | Pending |
+| VIEW-01 | Phase 4 | Complete |
+| VIEW-02 | Phase 4 | Complete |
 | VIEW-03 | Phase 4 | Pending |
 | VIEW-04 | Phase 4 | Pending |
 | VIEW-05 | Phase 4 | Pending |

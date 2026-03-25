@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Ready to plan
-stopped_at: Phase 04 context gathered
-last_updated: "2026-03-25T06:40:00.174Z"
+status: Phase complete — ready for verification
+stopped_at: Completed 04-01-PLAN.md
+last_updated: "2026-03-25T09:55:00.895Z"
 progress:
   total_phases: 5
   completed_phases: 3
-  total_plans: 6
-  completed_plans: 6
+  total_plans: 8
+  completed_plans: 7
 ---
 
 # Project State
@@ -19,12 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-24)
 
 **Core value:** Người dùng và quản lý có thể xử lý trọn vẹn quy trình yêu cầu mua hàng nội bộ theo đúng nghiệp vụ và phân quyền trong Odoo 16.
-**Current focus:** Phase 03 — line-pricing-totals-write-guardrails
+**Current focus:** Phase 04 — prd-aligned-user-interface
 
 ## Current Position
 
-Phase: 4
-Plan: Not started
+Phase: 04 (prd-aligned-user-interface) — EXECUTING
+Plan: 2 of 2
 
 ## Performance Metrics
 
@@ -52,6 +52,9 @@ Plan: Not started
 *Updated after each plan completion*
 | Phase 01 P01 | 116 | 3 tasks | 6 files |
 | Phase 03 P01 | 0 | 1 tasks | 1 files |
+| Phase 04 P01 | 4 min | 3 tasks | 3 files |
+| Phase 04 P01 | 4 min | 3 tasks | 3 files |
+| Phase 04 P01 | 4 min | 3 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -68,6 +71,10 @@ Recent decisions affecting current work:
 - [Phase 01]: Sequence format: PR%05d (PR00001-PR99999), code=purchase_request_seq, company_id=False (global)
 - [Phase 01]: Delete guard: only draft allowed, UserError message per PRD exact wording
 - [Phase 01]: Approver resolution: department_id.manager_id.user_id via @api.onchange
+- [Phase 04]: Bound Chi tiết yêu cầu submenu to dedicated read-only tree view via explicit view_id.
+- [Phase 04]: Registered phase 04-01 menu and line view XML files in manifest while preserving existing load entries.
+- [Phase 04]: Bind detail submenu action to dedicated read-only tree view via explicit view_id.
+- [Phase 04]: Register menu and line views in manifest while preserving existing security and wizard entries.
 
 ### Pending Todos
 
@@ -82,6 +89,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-25T06:40:00.172Z
-Stopped at: Phase 04 context gathered
-Resume file: .planning/phases/04-prd-aligned-user-interface/04-CONTEXT.md
+Last session: 2026-03-25T09:55:00.301Z
+Stopped at: Completed 04-01-PLAN.md
+Resume file: None

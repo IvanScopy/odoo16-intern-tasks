@@ -75,6 +75,9 @@ Plans:
   4. Các Many2one chính trên form không cho create/create-edit/open từ UI nhanh.
   5. Bố cục màn hình và required fields bám sát PRD + `Picture1.png`.
 **Plans**: 2 plans
+Plans:
+- [x] 04-01-PLAN.md -- Menu hierarchy + read-only detail list view (VIEW-01, VIEW-02)
+- [ ] 04-02-PLAN.md -- purchase.request tree/form with statusbar, workflow buttons, Many2one restrictions, inline lines, required fields, and Picture1 layout parity (VIEW-03, VIEW-04, VIEW-05, VIEW-06, VIEW-07)
 **UI hint**: yes
 
 ### Phase 5: Approved-State Excel Export
