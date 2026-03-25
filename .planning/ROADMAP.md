@@ -61,7 +61,7 @@ Plans:
   5. Người dùng không đủ quyền không thể cập nhật các trường ngoài whitelist qua ORM/API dù bỏ qua UI.
 **Plans**: 2 plans
 Plans:
-- [ ] 03-01-PLAN.md -- Onchange product auto-fill uom_id and price_unit (LINE-01, LINE-02)
+- [x] 03-01-PLAN.md -- Onchange product auto-fill uom_id and price_unit (LINE-01, LINE-02)
 - [ ] 03-02-PLAN.md -- Server-side create/write/unlink guardrails (LINE-04/05/06, CONS-03, SECU-04)
 
 ### Phase 4: PRD-Aligned User Interface
@@ -95,7 +95,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Core Data & Access Foundation | 1/2 | In Progress | |
-| 2. Approval Workflow & Rejection Control | 0/2 | Not started | - |
-| 3. Line Pricing, Totals & Write Guardrails | 0/TBD | Not started | - |
-| 4. PRD-Aligned User Interface | 0/TBD | Not started | - |
-| 5. Approved-State Excel Export | 0/TBD | Not started | - |
+| 2. Approval Workflow & Rejection Control | 2/2 | Completed | Yes |
+| 3. Line Pricing, Totals & Write Guardrails | 0/2 | Not started | - |
+| 4. PRD-Aligned User Interface | 0/2 | Not started | - |
+| 5. Approved-State Excel Export | 0/2 | Not started | - |

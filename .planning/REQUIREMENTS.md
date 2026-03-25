@@ -35,8 +35,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Line Logic & Pricing
 
-- [ ] **LINE-01**: Khi chọn `product_id`, hệ thống tự điền `uom_id` tương ứng.
-- [ ] **LINE-02**: Khi chọn `product_id`, hệ thống tự lấy `price_unit` theo giá mua gần nhất từ vendor pricelist với tiêu chí xác định rõ ràng.
+- [x] **LINE-01**: Khi chọn `product_id`, hệ thống tự điền `uom_id` tương ứng.
+- [x] **LINE-02**: Khi chọn `product_id`, hệ thống tự lấy `price_unit` theo giá mua gần nhất từ vendor pricelist với tiêu chí xác định rõ ràng.
 - [ ] **LINE-03**: Trường `total` trên dòng chi tiết được compute đúng theo công thức đã chốt trong implementation.
 - [ ] **LINE-04**: Ở `draft`, người dùng có thể thêm/xóa dòng chi tiết của phiếu.
 - [ ] **LINE-05**: Ở trạng thái khác `draft`, người dùng không thể thêm/xóa dòng chi tiết.
@@ -118,8 +118,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FLOW-04 | Phase 2 | Pending |
 | FLOW-05 | Phase 2 | Pending |
 | FLOW-06 | Phase 2 | Pending |
-| LINE-01 | Phase 3 | Pending |
-| LINE-02 | Phase 3 | Pending |
+| LINE-01 | Phase 3 | Complete |
+| LINE-02 | Phase 3 | Complete |
 | LINE-03 | Phase 3 | Pending |
 | LINE-04 | Phase 3 | Pending |
 | LINE-05 | Phase 3 | Pending |
