@@ -62,7 +62,7 @@ Plans:
 **Plans**: 2 plans
 Plans:
 - [x] 03-01-PLAN.md -- Onchange product auto-fill uom_id and price_unit (LINE-01, LINE-02)
-- [ ] 03-02-PLAN.md -- Server-side create/write/unlink guardrails (LINE-04/05/06, CONS-03, SECU-04)
+- [x] 03-02-PLAN.md -- Server-side create/write/unlink guardrails (LINE-04/05/06, CONS-03, SECU-04)
 
 ### Phase 4: PRD-Aligned User Interface
 **Goal**: Người dùng thao tác module qua giao diện bám sát PRD và ảnh mẫu, phản ánh đúng quyền và trạng thái.
