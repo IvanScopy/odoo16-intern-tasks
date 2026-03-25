@@ -1,0 +1,14 @@
+{
+    'name': "Purchase Request Custom",
+    'summary': "Module quản lý yêu cầu mua hàng nội bộ",
+    'description': "Quản lý yêu cầu mua hàng: tạo phiếu, phê duyệt, từ chối.",
+    'author': "Intern",
+    'category': 'Purchase',
+    'version': '0.1',
+    'depends': ['purchase', 'hr', 'product', 'base'],
+    'application': True,
+    'data': [
+        'data/ir_sequence_pr.xml',
+        'security/ir.model.access.csv',
+    ],
+}
