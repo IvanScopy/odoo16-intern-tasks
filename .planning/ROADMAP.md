@@ -35,7 +35,7 @@ Plans:
 - [ ] 01-02-PLAN.md -- Security groups, ACL CSV, record rules for User/Manager visibility
 
 ### Phase 2: Approval Workflow & Rejection Control
-**Goal**: Người dùng và quản lý có thể vận hành đầy đủ luồng `draft → wait → approved/cancel` đúng quyền hành động.
+**Goal**: Người dùng và quản lý có thể vận hành đầy đủ luồng `draft -> wait -> approved/cancel` đúng quyền hành động.
 **Depends on**: Phase 1
 **Requirements**: DATA-03, FLOW-02, FLOW-03, FLOW-04, FLOW-05, FLOW-06, SECU-03
 **Success Criteria** (what must be TRUE):
@@ -44,7 +44,10 @@ Plans:
   3. Ở `wait`, chỉ Manager mới có thể "Phê duyệt" và khi duyệt thành công thì `date_approve` được ghi nhận.
   4. Ở `wait`, Manager có thể "Từ chối", wizard bắt buộc nhập lý do và phiếu chuyển sang `cancel`.
   5. Mọi cập nhật chuyển trạng thái ngoài luồng chuẩn đều bị chặn ở server-side.
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 02-01-PLAN.md -- Workflow action methods (submit/return/approve/reject) + rejection storage fields on purchase.request
+- [ ] 02-02-PLAN.md -- Reject wizard model (purchase.request.reject.wizard) + modal form view XML
 
 ### Phase 3: Line Pricing, Totals & Write Guardrails
 **Goal**: Dòng chi tiết hoạt động đúng giá trị nghiệp vụ và mọi quyền sửa dữ liệu theo state/role được enforce ở backend.
@@ -84,12 +87,12 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Core Data & Access Foundation | 1/2 | In Progress|  |
-| 2. Approval Workflow & Rejection Control | 0/TBD | Not started | - |
+| 1. Core Data & Access Foundation | 1/2 | In Progress | |
+| 2. Approval Workflow & Rejection Control | 0/2 | Not started | - |
 | 3. Line Pricing, Totals & Write Guardrails | 0/TBD | Not started | - |
 | 4. PRD-Aligned User Interface | 0/TBD | Not started | - |
 | 5. Approved-State Excel Export | 0/TBD | Not started | - |
