@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_purchase_request" model="ir.actions.act_window">
+        <field name="name">Yeu cau mua hang</field>
+        <field name="res_model">purchase.request</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_purchase_request_line" model="ir.actions.act_window">
+        <field name="name">Chi tiet yeu cau</field>
+        <field name="res_model">purchase.request.line</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_purchase_request_line_tree_readonly"/>
+    </record>
+
+    <menuitem
+        id="menu_purchase_request_root"
+        name="Quản lý yêu cầu mua hàng"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_purchase_request"
+        name="Yêu cầu mua hàng"
+        parent="menu_purchase_request_root"
+        action="action_purchase_request"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_purchase_request_line"
+        name="Chi tiết yêu cầu"
+        parent="menu_purchase_request_root"
+        action="action_purchase_request_line"
+        sequence="20"
+    />
+</odoo>
