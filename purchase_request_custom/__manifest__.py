@@ -11,6 +11,8 @@
         'data/ir_sequence_pr.xml',
         'security/ir.model.access.csv',
         'security/purchase_request_security.xml',
+        'views/purchase_request_menu_views.xml',
+        'views/purchase_request_line_views.xml',
         'views/purchase_request_reject_wizard_views.xml',
     ],
 }
