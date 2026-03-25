@@ -38,9 +38,9 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **LINE-01**: Khi chọn `product_id`, hệ thống tự điền `uom_id` tương ứng.
 - [x] **LINE-02**: Khi chọn `product_id`, hệ thống tự lấy `price_unit` theo giá mua gần nhất từ vendor pricelist với tiêu chí xác định rõ ràng.
 - [ ] **LINE-03**: Trường `total` trên dòng chi tiết được compute đúng theo công thức đã chốt trong implementation.
-- [ ] **LINE-04**: Ở `draft`, người dùng có thể thêm/xóa dòng chi tiết của phiếu.
-- [ ] **LINE-05**: Ở trạng thái khác `draft`, người dùng không thể thêm/xóa dòng chi tiết.
-- [ ] **LINE-06**: Ở `wait`, Manager chỉ được sửa trường `qty_approve` trên dòng chi tiết.
+- [x] **LINE-04**: Ở `draft`, người dùng có thể thêm/xóa dòng chi tiết của phiếu.
+- [x] **LINE-05**: Ở trạng thái khác `draft`, người dùng không thể thêm/xóa dòng chi tiết.
+- [x] **LINE-06**: Ở `wait`, Manager chỉ được sửa trường `qty_approve` trên dòng chi tiết.
 
 ### Views & UX
 
@@ -56,7 +56,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **CONS-01**: Chỉ cho phép xóa `purchase.request` khi ở trạng thái `draft`.
 - [x] **CONS-02**: Nếu xóa ngoài `draft`, hệ thống raise `UserError` với thông điệp nghiệp vụ yêu cầu.
-- [ ] **CONS-03**: Quyền thêm/xóa/sửa line theo trạng thái được enforce ở server-side, không chỉ ở XML attrs.
+- [x] **CONS-03**: Quyền thêm/xóa/sửa line theo trạng thái được enforce ở server-side, không chỉ ở XML attrs.
 
 ### Export
 
@@ -104,7 +104,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SECU-01 | Phase 1 | Pending |
 | SECU-02 | Phase 1 | Pending |
 | SECU-03 | Phase 2 | Pending |
-| SECU-04 | Phase 3 | Pending |
+| SECU-04 | Phase 3 | Complete |
 | DATA-01 | Phase 1 | Complete |
 | DATA-02 | Phase 1 | Complete |
 | DATA-03 | Phase 2 | Pending |
