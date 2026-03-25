@@ -12,8 +12,8 @@ Lộ trình v1 tập trung đưa module `purchase_request_custom` từ nền t�
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Core Data & Access Foundation** - Thiết lập model cốt lõi, sequence, default và phạm vi truy cập theo vai trò.
-- [ ] **Phase 2: Approval Workflow & Rejection Control** - Hoàn thiện luồng gửi/duyệt/từ chối với kiểm soát chuyển trạng thái chặt chẽ.
+- [x] **Phase 1: Core Data & Access Foundation** - Thiết lập model cốt lõi, sequence, default và phạm vi truy cập theo vai trò.
+- [x] **Phase 2: Approval Workflow & Rejection Control** - Hoàn thiện luồng gửi/duyệt/từ chối với kiểm soát chuyển trạng thái chặt chẽ.
 - [ ] **Phase 3: Line Pricing, Totals & Write Guardrails** - Khóa logic dòng chi tiết, giá mua gần nhất, compute tổng và whitelist ghi dữ liệu.
 - [ ] **Phase 4: PRD-Aligned User Interface** - Hoàn thiện menu/view/statusbar/inline edit theo đúng PRD và ảnh mẫu.
 - [ ] **Phase 5: Approved-State Excel Export** - Cung cấp xuất Excel cho phiếu approved và chặn rõ ràng ngoài trạng thái cho phép.
@@ -32,7 +32,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 2 plans
 Plans:
 - [x] 01-01-PLAN.md -- Module skeleton, core models (purchase.request + purchase.request.line), sequence, defaults, onchange, compute, delete guard
-- [ ] 01-02-PLAN.md -- Security groups, ACL CSV, record rules for User/Manager visibility
+  [x] 01-02-PLAN.md -- Security groups, ACL CSV, record rules for User/Manager visibility
 
 ### Phase 2: Approval Workflow & Rejection Control
 **Goal**: Người dùng và quản lý có thể vận hành đầy đủ luồng `draft -> wait -> approved/cancel` đúng quyền hành động.
@@ -46,8 +46,8 @@ Plans:
   5. Mọi cập nhật chuyển trạng thái ngoài luồng chuẩn đều bị chặn ở server-side.
 **Plans**: 2 plans
 Plans:
-- [ ] 02-01-PLAN.md -- Workflow action methods (submit/return/approve/reject) + rejection storage fields on purchase.request
-- [ ] 02-02-PLAN.md -- Reject wizard model (purchase.request.reject.wizard) + modal form view XML
+  [x] 02-01-PLAN.md -- Workflow action methods (submit/return/approve/reject) + rejection storage fields on purchase.request
+  [x] 02-02-PLAN.md -- Reject wizard model (purchase.request.reject.wizard) + modal form view XML
 
 ### Phase 3: Line Pricing, Totals & Write Guardrails
 **Goal**: Dòng chi tiết hoạt động đúng giá trị nghiệp vụ và mọi quyền sửa dữ liệu theo state/role được enforce ở backend.
@@ -59,7 +59,10 @@ Plans:
   3. Ở `draft`, user có thể thêm/xóa dòng chi tiết; ngoài `draft` thì không thể thêm/xóa dòng.
   4. Ở `wait`, Manager chỉ sửa được `qty_approve`; các trường khác bị chặn ghi ở server-side.
   5. Người dùng không đủ quyền không thể cập nhật các trường ngoài whitelist qua ORM/API dù bỏ qua UI.
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 03-01-PLAN.md -- Onchange product auto-fill uom_id and price_unit (LINE-01, LINE-02)
+- [ ] 03-02-PLAN.md -- Server-side create/write/unlink guardrails (LINE-04/05/06, CONS-03, SECU-04)
 
 ### Phase 4: PRD-Aligned User Interface
 **Goal**: Người dùng thao tác module qua giao diện bám sát PRD và ảnh mẫu, phản ánh đúng quyền và trạng thái.
@@ -71,7 +74,7 @@ Plans:
   3. Form `purchase.request` hiển thị `state` bằng statusbar và tree `request_line_ids` editable inline đúng phạm vi trạng thái cho phép.
   4. Các Many2one chính trên form không cho create/create-edit/open từ UI nhanh.
   5. Bố cục màn hình và required fields bám sát PRD + `Picture1.png`.
-**Plans**: TBD
+**Plans**: 2 plans
 **UI hint**: yes
 
 ### Phase 5: Approved-State Excel Export
@@ -82,7 +85,7 @@ Plans:
   1. Khi phiếu ở `approved`, người dùng có thể thực hiện action xuất Excel và tải file thành công.
   2. File Excel chứa tối thiểu các cột: Tên Sản phẩm, Số lượng, Đơn vị tính.
   3. Khi phiếu không ở `approved`, action export bị ẩn hoặc bị chặn với thông báo rõ ràng.
-**Plans**: TBD
+**Plans**: 2 plans
 
 ## Progress
 
