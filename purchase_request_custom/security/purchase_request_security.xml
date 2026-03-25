@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Module category -->
+    <record id="purchase_request_category" model="ir.module.category">
+        <field name="name">Yêu cầu mua hàng</field>
+        <field name="description">Quản lý yêu cầu mua hàng nội bộ</field>
+    </record>
+
+    <!-- User group -->
+    <record id="group_user" model="res.groups">
+        <field name="name">Người dùng</field>
+        <field name="category_id" ref="purchase_request_category"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Manager group -->
+    <record id="group_manager" model="res.groups">
+        <field name="name">Quản lý</field>
+        <field name="category_id" ref="purchase_request_category"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- SECU-01: User group record rule - only own records (purchase.request) -->
+    <record id="rule_purchase_request_user" model="ir.rule">
+        <field name="name">User sees only own requests</field>
+        <field name="model_id" ref="model_purchase_request"/>
+        <field name="domain_force">[('request_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('purchase_request_custom.group_user'))]"/>
+    </record>
+
+    <!-- SECU-01: User group record rule - only own lines (purchase.request.line) -->
+    <record id="rule_purchase_request_line_user" model="ir.rule">
+        <field name="name">User sees only own request lines</field>
+        <field name="model_id" ref="model_purchase_request_line"/>
+        <field name="domain_force">[('request_id.request_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('purchase_request_custom.group_user'))]"/>
+    </record>
+
+    <!-- SECU-02: Manager group record rule - own + subordinates (purchase.request) -->
+    <record id="rule_purchase_request_manager" model="ir.rule">
+        <field name="name">Manager sees own and subordinate requests</field>
+        <field name="model_id" ref="model_purchase_request"/>
+        <field name="domain_force">['|', ('request_id', '=', user.id), ('request_id.employee_ids.parent_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('purchase_request_custom.group_manager'))]"/>
+    </record>
+
+    <!-- SECU-02: Manager group record rule - own + subordinates (purchase.request.line) -->
+    <record id="rule_purchase_request_line_manager" model="ir.rule">
+        <field name="name">Manager sees own and subordinate request lines</field>
+        <field name="model_id" ref="model_purchase_request_line"/>
+        <field name="domain_force">['|', ('request_id.request_id', '=', user.id), ('request_id.request_id.employee_ids.parent_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('purchase_request_custom.group_manager'))]"/>
+    </record>
+</odoo>

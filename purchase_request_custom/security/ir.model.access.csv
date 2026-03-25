@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_purchase_request_user,purchase.request.user,purchase_request_custom.model_purchase_request,purchase_request_custom.group_user,1,1,1,1
+access_purchase_request_manager,purchase.request.manager,purchase_request_custom.model_purchase_request,purchase_request_custom.group_manager,1,1,1,1
+access_purchase_request_line_user,purchase.request.line.user,purchase_request_custom.model_purchase_request_line,purchase_request_custom.group_user,1,1,1,1
+access_purchase_request_line_manager,purchase.request.line.manager,purchase_request_custom.model_purchase_request_line,purchase_request_custom.group_manager,1,1,1,1
