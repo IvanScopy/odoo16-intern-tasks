@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree view for purchase.request -->
+    <record id="view_purchase_request_tree" model="ir.ui.view">
+        <field name="name">purchase.request.tree</field>
+        <field name="model">purchase.request</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="date"/>
+                <field name="request_id"/>
+                <field name="department_id"/>
+                <field name="approver_id"/>
+                <field name="state"/>
+                <field name="total_qty"/>
+                <field name="total_amount"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form view for purchase.request -->
+    <record id="view_purchase_request_form" model="ir.ui.view">
+        <field name="name">purchase.request.form</field>
+        <field name="model">purchase.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <!-- Statusbar showing all states in order -->
+                    <field name="state" widget="statusbar" statusbar_visible="draft,wait,approved,cancel"/>
+
+                    <!-- Gui yeu cau - visible to User+Manager when draft -->
+                    <button
+                        name="action_submit"
+                        type="object"
+                        string="Gui yeu cau"
+                        class="oe_highlight"
+                        groups="purchase_request_custom.group_user,purchase_request_custom.group_manager"
+                        attrs="{'invisible': [('state', '!=', 'draft')]}"
+                    />
+
+                    <!-- Quay lai - visible to User+Manager when wait -->
+                    <button
+                        name="action_return_to_draft"
+                        type="object"
+                        string="Quay lai"
+                        groups="purchase_request_custom.group_user,purchase_request_custom.group_manager"
+                        attrs="{'invisible': [('state', '!=', 'wait')]}"
+                    />
+
+                    <!-- Phe duyet - Manager only, when wait -->
+                    <button
+                        name="action_approve"
+                        type="object"
+                        string="Phe duyet"
+                        class="oe_highlight"
+                        groups="purchase_request_custom.group_manager"
+                        attrs="{'invisible': [('state', '!=', 'wait')]}"
+                    />
+
+                    <!-- Tu choi - Manager only, when wait -->
+                    <button
+                        name="action_reject"
+                        type="object"
+                        string="Tu choi"
+                        groups="purchase_request_custom.group_manager"
+                        attrs="{'invisible': [('state', '!=', 'wait')]}"
+                    />
+                </header>
+
+                <sheet>
+                    <!-- Request information block -->
+                    <group name="group_info">
+                        <group name="group_left">
+                            <field name="name" readonly="1"/>
+                            <field name="date" required="1"/>
+                            <field name="request_id" required="1"
+                                options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+                            <field name="department_id" required="1"
+                                options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+                            <field name="approver_id"
+                                options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+                        </group>
+                        <group name="group_right">
+                            <field name="description" nolabel="1" placeholder="Mo ta yeu cau..."/>
+                        </group>
+                    </group>
+
+                    <!-- Line details block with editable one2many -->
+                    <group name="group_lines">
+                        <field name="request_line_ids" mode="tree" context="{'form_view_ref': False}">
+                            <tree editable="bottom">
+                                <field name="product_id" required="1"
+                                    options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"
+                                    attrs="{'readonly': [('parent.state', '!=', 'draft')]}"/>
+                                <field name="uom_id" required="1"
+                                    options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"
+                                    attrs="{'readonly': [('parent.state', '!=', 'draft')]}"/>
+                                <field name="qty" required="1"
+                                    attrs="{'readonly': [('parent.state', '!=', 'draft')]}"/>
+                                <!-- qty_approve: Manager editable in wait state, User readonly always -->
+                                <field name="qty_approve" groups="purchase_request_custom.group_manager"
+                                    attrs="{'readonly': [('parent.state', '!=', 'wait')]}"/>
+                                <field name="qty_approve" groups="purchase_request_custom.group_user"
+                                    readonly="1"/>
+                                <field name="price_unit"
+                                    attrs="{'readonly': [('parent.state', '!=', 'draft')]}"/>
+                                <field name="total" readonly="1"/>
+                            </tree>
+                        </field>
+                    </group>
+
+                    <!-- Totals -->
+                    <group name="group_totals" col="2">
+                        <group/>
+                        <group>
+                            <field name="total_qty" readonly="1"/>
+                            <field name="total_amount" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Update action to use the new tree and form view -->
+    <record id="action_purchase_request" model="ir.actions.act_window">
+        <field name="name">Yeu cau mua hang</field>
+        <field name="res_model">purchase.request</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_purchase_request_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_purchase_request_form')})]"/>
+    </record>
+</odoo>
