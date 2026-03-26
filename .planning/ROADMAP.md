@@ -88,7 +88,9 @@ Plans:
   1. Khi phiếu ở `approved`, người dùng có thể thực hiện action xuất Excel và tải file thành công.
   2. File Excel chứa tối thiểu các cột: Tên Sản phẩm, Số lượng, Đơn vị tính.
   3. Khi phiếu không ở `approved`, action export bị ẩn hoặc bị chặn với thông báo rõ ràng.
-**Plans**: 2 plans
+**Plans**: 1 plan
+Plans:
+- [ ] 05-01-PLAN.md -- action_export_excel() method + "Xuat Excel" button in form header, gated by approved state (EXPO-01, EXPO-02, EXPO-03)
 
 ## Progress
 
@@ -101,4 +103,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | 2. Approval Workflow & Rejection Control | 2/2 | Completed | Yes |
 | 3. Line Pricing, Totals & Write Guardrails | 0/2 | Not started | - |
 | 4. PRD-Aligned User Interface | 0/2 | Not started | - |
-| 5. Approved-State Excel Export | 0/2 | Not started | - |
+| 5. Approved-State Excel Export | 0/1 | Not started | - |

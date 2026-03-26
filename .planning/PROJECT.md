@@ -17,12 +17,13 @@ Người dùng và quản lý có thể xử lý trọn vẹn quy trình yêu c�
 - ✓ Luồng import Excel và xử lý validation theo kiểu business error đã có pattern sẵn để tái sử dụng — existing
 - ✓ Phase 1 (Core Data & Access Foundation): Module `purchase_request_custom` với `purchase.request`, `purchase.request.line`, sequence PR00001, defaults (user/date/department/approver), computed totals, delete guard, và security groups + record rules (SECU-01/SECU-02)
 - ✓ Phase 3 (Line Pricing, Totals & Write Guardrails): `_onchange_product_id` auto-fill uom_id + vendor price; `create()`/`write()`/`unlink()` ORM overrides enforcing state/role restrictions (LINE-01 through LINE-06, DATA-07, CONS-03, SECU-04)
+- ✓ Phase 4 (PRD-Aligned User Interface): Menu hierarchy, tree+form views với statusbar, role-gated workflow buttons, Many2one restrictions, inline editable lines, required fields, và layout bám Picture1 (VIEW-01 through VIEW-07)
 
 ### Active
 
 - [ ] Xây dựng module `purchase_request_custom` với đầy đủ model — Phase 1 complete `purchase.request`, `purchase.request.line`, reject wizard theo PRD
 - [ ] Triển khai đầy đủ workflow trạng thái `draft → wait → approved/cancel` cùng quyền thao tác theo vai trò User/Manager
-- [ ] Hoàn thiện giao diện theo PRD và ảnh mẫu: menu, list/form, statusbar, inline editable line, hạn chế create/edit/open Many2one
+- [x] Hoàn thiện giao diện theo PRD và ảnh mẫu: menu, list/form, statusbar, inline editable line, hạn chế create/edit/open Many2one — Phase 4 complete (VIEW-01..VIEW-07)
 - [ ] Áp dụng đầy đủ ràng buộc nghiệp vụ: quyền xóa phiếu, quyền thêm/xóa/sửa line theo trạng thái
 - [ ] Hoàn thiện logic nghiệp vụ chi tiết: sequence PR00001, default phòng ban/người yêu cầu, approver theo phòng ban, tổng số lượng/tổng tiền, lấy giá gần nhất từ vendor pricelist
 - [ ] Bổ sung tính năng xuất Excel khi phiếu ở trạng thái `approved`
@@ -76,4 +77,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-24 after initialization*
+*Last updated: 2026-03-26 after Phase 04 completion*
