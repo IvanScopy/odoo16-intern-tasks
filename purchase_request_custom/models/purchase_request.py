@@ -135,7 +135,7 @@ class PurchaseRequest(models.Model):
 
     def action_approve(self):
         for rec in self:
-            if not self.env.user.has_group('purchase_request_custom.manager'):
+            if not self.env.user.has_group('purchase_request_custom.group_manager'):
                 raise UserError('Chi quan ly moi co the phe duyet yeu cau.')
             if rec.state != 'wait':
                 raise UserError('Chi co the phe duyet tu trang thai cho phe duyet.')
@@ -144,7 +144,7 @@ class PurchaseRequest(models.Model):
 
     def action_reject(self):
         for rec in self:
-            if not self.env.user.has_group('purchase_request_custom.manager'):
+            if not self.env.user.has_group('purchase_request_custom.group_manager'):
                 raise UserError('Chi quan ly moi co the tu choi yeu cau.')
             if rec.state != 'wait':
                 raise UserError('Chi co the tu choi tu trang thai cho phe duyet.')

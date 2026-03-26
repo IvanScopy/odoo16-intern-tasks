@@ -99,7 +99,7 @@ class PurchaseRequestLine(models.Model):
         for rec in self:
             parent_state = rec.request_id.state
             if parent_state == 'wait':
-                if not self.env.user.has_group('purchase_request_custom.manager'):
+                if not self.env.user.has_group('purchase_request_custom.group_manager'):
                     raise UserError('Chi thanh vien khong the sua dong chi tiet khi dang cho phe duyet.')
                 if any(f not in ('qty_approve',) for f in vals):
                     raise UserError('Chi duoc sua so luong phe duyet trong trang thai cho phe duyet.')
