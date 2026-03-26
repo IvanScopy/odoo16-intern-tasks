@@ -1,6 +1,9 @@
 import base64
 import io
 
+import openpyxl
+import openpyxl.styles
+
 from odoo import models, fields, api
 from odoo.exceptions import UserError
 
@@ -168,11 +171,6 @@ class PurchaseRequest(models.Model):
         self.ensure_one()
         if self.state != 'approved':
             raise UserError('Chi co the xuat Excel khi phieu da duoc phe duyet.')
-        try:
-            import openpyxl
-        except ImportError:
-            raise UserError('Thu vien openpyxl chua duoc cai dat. Vui long lien he quan tri.')
-        import openpyxl.styles
 
         wb = openpyxl.Workbook()
         ws = wb.active
@@ -212,6 +210,6 @@ class PurchaseRequest(models.Model):
         })
         return {
             'type': 'ir.actions.act_url',
-            'url': '/web/binary/download_document?model=ir.attachment&id=%d&filename=%s' % (attachment.id, filename),
+            'url': '/web/content/%d?download=true' % attachment.id,
             'target': 'self',
         }
