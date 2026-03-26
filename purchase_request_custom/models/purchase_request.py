@@ -1,3 +1,6 @@
+import base64
+import io
+
 from odoo import models, fields, api
 from odoo.exceptions import UserError
 
@@ -160,3 +163,55 @@ class PurchaseRequest(models.Model):
             rec.rejection_reason = reason
             rec.rejecter_id = self.env.user
             rec.date_reject = fields.Date.today()
+
+    def action_export_excel(self):
+        self.ensure_one()
+        if self.state != 'approved':
+            raise UserError('Chi co the xuat Excel khi phieu da duoc phe duyet.')
+        try:
+            import openpyxl
+        except ImportError:
+            raise UserError('Thu vien openpyxl chua duoc cai dat. Vui long lien he quan tri.')
+        import openpyxl.styles
+
+        wb = openpyxl.Workbook()
+        ws = wb.active
+        ws.title = 'Chi tiet yeu cau'
+        headers = ['STT', 'Ten San pham', 'So luong', 'Don vi tinh', 'Don gia', 'Thanh tien']
+        ws.append(headers)
+        for col_idx, _ in enumerate(headers, start=1):
+            ws.cell(row=1, column=col_idx).font = openpyxl.styles.Font(bold=True)
+        for row_idx, line in enumerate(self.request_line_ids, start=2):
+            qty_export = line.qty_approve if line.qty_approve != 0 else line.qty
+            ws.append([
+                row_idx - 1,
+                line.product_id.name or '',
+                qty_export,
+                line.uom_id.name or '',
+                line.price_unit,
+                qty_export * line.price_unit,
+            ])
+        for col in ws.columns:
+            max_length = 0
+            col_letter = col[0].column_letter
+            for cell in col:
+                if cell.value:
+                    max_length = max(max_length, len(str(cell.value)))
+            ws.column_dimensions[col_letter].width = min(max_length + 2, 40)
+        fp = io.BytesIO()
+        wb.save(fp)
+        fp.seek(0)
+        date_str = self.date_approve or fields.Date.today()
+        filename = 'YCMH_%s_%s.xlsx' % (self.name, date_str)
+        attachment = self.env['ir.attachment'].create({
+            'name': filename,
+            'type': 'binary',
+            'datas': base64.b64encode(fp.read()),
+            'res_model': self._name,
+            'res_id': self.id,
+        })
+        return {
+            'type': 'ir.actions.act_url',
+            'url': '/web/binary/download_document?model=ir.attachment&id=%d&filename=%s' % (attachment.id, filename),
+            'target': 'self',
+        }
