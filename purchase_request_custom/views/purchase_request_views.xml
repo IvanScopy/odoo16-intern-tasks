@@ -65,6 +65,16 @@
                         groups="purchase_request_custom.group_manager"
                         attrs="{'invisible': [('state', '!=', 'wait')]}"
                     />
+
+                    <!-- Xuat Excel - visible only when approved -->
+                    <button
+                        name="action_export_excel"
+                        type="object"
+                        string="Xuat Excel"
+                        class="oe_highlight"
+                        groups="purchase_request_custom.group_user,purchase_request_custom.group_manager"
+                        attrs="{'invisible': [('state', '!=', 'approved')]}"
+                    />
                 </header>
 
                 <sheet>
