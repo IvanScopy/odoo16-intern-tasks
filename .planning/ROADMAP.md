@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: Approval Workflow & Rejection Control** - Hoàn thiện luồng gửi/duyệt/từ chối với kiểm soát chuyển trạng thái chặt chẽ.
 - [ ] **Phase 3: Line Pricing, Totals & Write Guardrails** - Khóa logic dòng chi tiết, giá mua gần nhất, compute tổng và whitelist ghi dữ liệu.
 - [ ] **Phase 4: PRD-Aligned User Interface** - Hoàn thiện menu/view/statusbar/inline edit theo đúng PRD và ảnh mẫu.
-- [ ] **Phase 5: Approved-State Excel Export** - Cung cấp xuất Excel cho phiếu approved và chặn rõ ràng ngoài trạng thái cho phép.
+- [x] **Phase 5: Approved-State Excel Export** - Cung cấp xuất Excel cho phiếu approved và chặn rõ ràng ngoài trạng thái cho phép. (completed 2026-03-26)
 
 ## Phase Details
 
@@ -90,7 +90,7 @@ Plans:
   3. Khi phiếu không ở `approved`, action export bị ẩn hoặc bị chặn với thông báo rõ ràng.
 **Plans**: 1 plan
 Plans:
-- [ ] 05-01-PLAN.md -- action_export_excel() method + "Xuat Excel" button in form header, gated by approved state (EXPO-01, EXPO-02, EXPO-03)
+- [x] 05-01-PLAN.md -- action_export_excel() method + "Xuat Excel" button in form header, gated by approved state (EXPO-01, EXPO-02, EXPO-03)
 
 ## Progress
 
@@ -103,4 +103,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | 2. Approval Workflow & Rejection Control | 2/2 | Completed | Yes |
 | 3. Line Pricing, Totals & Write Guardrails | 0/2 | Not started | - |
 | 4. PRD-Aligned User Interface | 0/2 | Not started | - |
-| 5. Approved-State Excel Export | 0/1 | Not started | - |
+| 5. Approved-State Excel Export | 1/1 | Complete   | 2026-03-26 |

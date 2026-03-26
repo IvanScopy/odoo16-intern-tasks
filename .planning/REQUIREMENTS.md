@@ -60,9 +60,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Export
 
-- [ ] **EXPO-01**: Ở trạng thái `approved`, phiếu có action xuất Excel danh sách dòng chi tiết.
-- [ ] **EXPO-02**: File Excel chứa các cột tối thiểu: Tên Sản phẩm, Số lượng, Đơn vị tính.
-- [ ] **EXPO-03**: Ở trạng thái khác `approved`, action xuất Excel không khả dụng hoặc bị chặn rõ ràng.
+- [x] **EXPO-01**: Ở trạng thái `approved`, phiếu có action xuất Excel danh sách dòng chi tiết.
+- [x] **EXPO-02**: File Excel chứa các cột tối thiểu: Tên Sản phẩm, Số lượng, Đơn vị tính.
+- [x] **EXPO-03**: Ở trạng thái khác `approved`, action xuất Excel không khả dụng hoặc bị chặn rõ ràng.
 
 ## v2 Requirements
 
@@ -134,9 +134,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CONS-01 | Phase 1 | Complete |
 | CONS-02 | Phase 1 | Complete |
 | CONS-03 | Phase 3 | Pending |
-| EXPO-01 | Phase 5 | Pending |
-| EXPO-02 | Phase 5 | Pending |
-| EXPO-03 | Phase 5 | Pending |
+| EXPO-01 | Phase 5 | Complete |
+| EXPO-02 | Phase 5 | Complete |
+| EXPO-03 | Phase 5 | Complete |
 
 **Coverage:**
 - v1 requirements: 36 total
