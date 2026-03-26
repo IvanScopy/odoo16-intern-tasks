@@ -127,6 +127,15 @@
                             <field name="total_amount" readonly="1"/>
                         </group>
                     </group>
+
+                    <!-- Rejection info block: visible only when canceled -->
+                    <group name="group_rejection_info" attrs="{'invisible': [('state', '!=', 'cancel')]}">
+                        <group>
+                            <field name="rejection_reason" readonly="1"/>
+                            <field name="rejecter_id" readonly="1"/>
+                            <field name="date_reject" readonly="1"/>
+                        </group>
+                    </group>
                 </sheet>
             </form>
         </field>
