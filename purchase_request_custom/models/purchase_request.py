@@ -128,6 +128,8 @@ class PurchaseRequest(models.Model):
         for rec in self:
             if rec.state != 'draft':
                 raise UserError('Chi co the gui yeu cau tu trang thai du thao.')
+            if not rec.request_line_ids:
+                raise UserError('Vui long them it nhat mot dong chi tiet truoc khi gui yeu cau.')
             rec.state = 'wait'
 
     def action_return_to_draft(self):
