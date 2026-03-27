@@ -20,7 +20,7 @@ msgstr ""
 #: code:addons/purchase_request_custom/models/purchase_request.py:0
 #, python-format
 msgid "Amount"
-msgstr ""
+msgstr "Thành tiền"
 
 #. module: purchase_request_custom
 #: model:ir.actions.act_window,name:purchase_request_custom.action_purchase_request_line
@@ -188,28 +188,28 @@ msgstr ""
 #: code:addons/purchase_request_custom/models/purchase_request.py:0
 #, python-format
 msgid "No."
-msgstr ""
+msgstr "STT"
 
 #. module: purchase_request_custom
 #. odoo-python
 #: code:addons/purchase_request_custom/models/purchase_request.py:0
 #, python-format
 msgid "Only managers can approve requests."
-msgstr ""
+msgstr "Chỉ quản lý mới có thể phê duyệt yêu cầu."
 
 #. module: purchase_request_custom
 #. odoo-python
 #: code:addons/purchase_request_custom/models/purchase_request_line.py:0
 #, python-format
 msgid "Only managers can edit request lines during approval."
-msgstr ""
+msgstr "Chỉ quản lý mới có thể sửa dòng chi tiết khi đang chờ phê duyệt."
 
 #. module: purchase_request_custom
 #. odoo-python
 #: code:addons/purchase_request_custom/models/purchase_request.py:0
 #, python-format
 msgid "Only managers can reject requests."
-msgstr ""
+msgstr "Chỉ quản lý mới có thể từ chối yêu cầu."
 
 #. module: purchase_request_custom
 #. odoo-python
@@ -234,28 +234,28 @@ msgstr ""
 #: code:addons/purchase_request_custom/models/purchase_request.py:0
 #, python-format
 msgid "Please add at least one request line before submitting."
-msgstr ""
+msgstr "Vui lòng thêm ít nhất một dòng chi tiết trước khi gửi yêu cầu."
 
 #. module: purchase_request_custom
 #. odoo-python
 #: code:addons/purchase_request_custom/models/purchase_request_reject_wizard.py:0
 #, python-format
 msgid "Please enter a rejection reason."
-msgstr ""
+msgstr "Vui lòng nhập lý do từ chối."
 
 #. module: purchase_request_custom
 #. odoo-python
 #: code:addons/purchase_request_custom/models/purchase_request.py:0
 #, python-format
 msgid "Product Name"
-msgstr ""
+msgstr "Tên sản phẩm"
 
 #. module: purchase_request_custom
 #. odoo-python
 #: code:addons/purchase_request_custom/models/purchase_request.py:0
 #, python-format
 msgid "Quantity"
-msgstr ""
+msgstr "Số lượng"
 
 #. module: purchase_request_custom
 #: model_terms:ir.ui.view,arch_db:purchase_request_custom.view_purchase_request_form
@@ -282,7 +282,7 @@ msgstr ""
 #: code:addons/purchase_request_custom/models/purchase_request.py:0
 #, python-format
 msgid "Reject Request"
-msgstr ""
+msgstr "Từ chối yêu cầu"
 
 #. module: purchase_request_custom
 #. odoo-python
@@ -342,14 +342,14 @@ msgstr ""
 #: code:addons/purchase_request_custom/models/purchase_request.py:0
 #, python-format
 msgid "Unit Price"
-msgstr ""
+msgstr "Đơn giá"
 
 #. module: purchase_request_custom
 #. odoo-python
 #: code:addons/purchase_request_custom/models/purchase_request.py:0
 #, python-format
 msgid "Unit of Measure"
-msgstr ""
+msgstr "Đơn vị tính"
 
 #. module: purchase_request_custom
 #: model:ir.model,name:purchase_request_custom.model_purchase_request_reject_wizard
@@ -383,63 +383,63 @@ msgstr ""
 #: code:addons/purchase_request_custom/models/purchase_request.py:0
 #, python-format
 msgid "You are not allowed to delete requests outside Draft state."
-msgstr ""
+msgstr "Bạn không được phép xóa ở trạng thái khác dự thảo."
 
 #. module: purchase_request_custom
 #. odoo-python
 #: code:addons/purchase_request_custom/models/purchase_request_line.py:0
 #, python-format
 msgid "You can only add lines when the request is in Draft state."
-msgstr ""
+msgstr "Chỉ có thể thêm dòng chi tiết khi yêu cầu ở trạng thái dự thảo."
 
 #. module: purchase_request_custom
 #. odoo-python
 #: code:addons/purchase_request_custom/models/purchase_request.py:0
 #, python-format
 msgid "You can only approve from Waiting Approval state."
-msgstr ""
+msgstr "Chỉ có thể phê duyệt từ trạng thái chờ phê duyệt."
 
 #. module: purchase_request_custom
 #. odoo-python
 #: code:addons/purchase_request_custom/models/purchase_request_line.py:0
 #, python-format
 msgid "You can only delete lines when the request is in Draft state."
-msgstr ""
+msgstr "Chỉ có thể xóa dòng chi tiết khi yêu cầu ở trạng thái dự thảo."
 
 #. module: purchase_request_custom
 #. odoo-python
 #: code:addons/purchase_request_custom/models/purchase_request_line.py:0
 #, python-format
 msgid "You can only edit request lines when the request is in Draft state."
-msgstr ""
+msgstr "Chỉ có thể sửa dòng chi tiết khi yêu cầu ở trạng thái dự thảo."
 
 #. module: purchase_request_custom
 #. odoo-python
 #: code:addons/purchase_request_custom/models/purchase_request.py:0
 #, python-format
 msgid "You can only export Excel when the request is Approved."
-msgstr ""
+msgstr "Chỉ có thể xuất Excel khi phiếu đã được phê duyệt."
 
 #. module: purchase_request_custom
 #. odoo-python
 #: code:addons/purchase_request_custom/models/purchase_request.py:0
 #, python-format
 msgid "You can only reject from Waiting Approval state."
-msgstr ""
+msgstr "Chỉ có thể từ chối từ trạng thái chờ phê duyệt."
 
 #. module: purchase_request_custom
 #. odoo-python
 #: code:addons/purchase_request_custom/models/purchase_request.py:0
 #, python-format
 msgid "You can only return to Draft from Waiting Approval state."
-msgstr ""
+msgstr "Chỉ có thể trả về dự thảo từ trạng thái chờ phê duyệt."
 
 #. module: purchase_request_custom
 #. odoo-python
 #: code:addons/purchase_request_custom/models/purchase_request.py:0
 #, python-format
 msgid "You can only submit requests from Draft state."
-msgstr ""
+msgstr "Chỉ có thể gửi yêu cầu từ trạng thái dự thảo."
 
 #. module: purchase_request_custom
 #: model:ir.module.category,name:purchase_request_custom.purchase_request_category
