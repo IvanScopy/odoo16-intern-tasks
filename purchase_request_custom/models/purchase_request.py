@@ -4,24 +4,24 @@ import io
 import openpyxl
 import openpyxl.styles
 
-from odoo import api, fields, models, _
+from odoo import models, fields, api
 from odoo.exceptions import UserError
 
 
 class PurchaseRequest(models.Model):
     _name = 'purchase.request'
-    _description = 'Purchase Request'
+    _description = 'Yeu cau mua hang'
     _order = 'date desc, id desc'
 
     name = fields.Char(
-        string='Request Code',
+        string='Ma yeu cau',
         readonly=True,
         copy=False,
-        default='New',
+        default='Moi',
     )
     department_id = fields.Many2one(
         comodel_name='hr.department',
-        string='Department',
+        string='Phong ban',
         required=True,
         default=lambda self: self.env.user.employee_ids[:1].department_id or False,
         ondelete='restrict',
@@ -29,7 +29,7 @@ class PurchaseRequest(models.Model):
     )
     request_id = fields.Many2one(
         comodel_name='res.users',
-        string='Requester',
+        string='Nguoi yeu cau',
         required=True,
         default=lambda self: self.env.user,
         ondelete='restrict',
@@ -37,45 +37,45 @@ class PurchaseRequest(models.Model):
     )
     approver_id = fields.Many2one(
         comodel_name='res.users',
-        string='Approver',
+        string='Nguoi phe duyet',
         ondelete='restrict',
         index=True,
     )
     date = fields.Date(
-        string='Request Date',
+        string='Ngay yeu cau',
         required=True,
         default=lambda self: fields.Date.today(),
         index=True,
     )
     date_approve = fields.Date(
-        string='Approval Date',
+        string='Ngay phe duyet',
         copy=False,
     )
     rejection_reason = fields.Text(
-        string='Rejection Reason',
+        string='Ly do tu choi',
         copy=False,
     )
     rejecter_id = fields.Many2one(
         comodel_name='res.users',
-        string='Rejected By',
+        string='Nguoi tu choi',
         copy=False,
         index=True,
     )
     date_reject = fields.Date(
-        string='Rejected Date',
+        string='Ngay tu choi',
         copy=False,
     )
     description = fields.Text(
-        string='Description',
+        string='Mo ta',
     )
     state = fields.Selection(
         selection=[
-            ('draft', 'Draft'),
-            ('wait', 'Waiting Approval'),
-            ('approved', 'Approved'),
-            ('cancel', 'Rejected'),
+            ('draft', 'Du thao'),
+            ('wait', 'Cho phe duyet'),
+            ('approved', 'Da phe duyet'),
+            ('cancel', 'Tu choi'),
         ],
-        string='Status',
+        string='Trang thai',
         default='draft',
         copy=False,
         index=True,
@@ -83,16 +83,16 @@ class PurchaseRequest(models.Model):
     request_line_ids = fields.One2many(
         comodel_name='purchase.request.line',
         inverse_name='request_id',
-        string='Request Lines',
+        string='Chi tiet yeu cau',
     )
     total_qty = fields.Float(
-        string='Total Quantity',
+        string='Tong so luong',
         compute='_compute_totals',
         store=True,
         digits='Product Unit of Measure',
     )
     total_amount = fields.Float(
-        string='Total Amount',
+        string='Tong tien',
         compute='_compute_totals',
         store=True,
         digits='Product Price',
@@ -100,7 +100,7 @@ class PurchaseRequest(models.Model):
 
     @api.model
     def create(self, vals):
-        if vals.get('name', 'New') == 'New' or not vals.get('name'):
+        if vals.get('name', 'Moi') == 'Moi' or not vals.get('name'):
             vals['name'] = self.env['ir.sequence'].next_by_code('purchase_request_seq') or 'PR00001'
         return super().create(vals)
 
@@ -121,40 +121,40 @@ class PurchaseRequest(models.Model):
     def unlink(self):
         for rec in self:
             if rec.state != 'draft':
-                raise UserError(_('You are not allowed to delete requests outside Draft state.'))
+                raise UserError('Ban khong duoc phep xoa o trang thai khac du thao.')
         return super().unlink()
 
     def action_submit(self):
         for rec in self:
             if rec.state != 'draft':
-                raise UserError(_('You can only submit requests from Draft state.'))
+                raise UserError('Chi co the gui yeu cau tu trang thai du thao.')
             if not rec.request_line_ids:
-                raise UserError(_('Please add at least one request line before submitting.'))
+                raise UserError('Vui long them it nhat mot dong chi tiet truoc khi gui yeu cau.')
             rec.state = 'wait'
 
     def action_return_to_draft(self):
         for rec in self:
             if rec.state != 'wait':
-                raise UserError(_('You can only return to Draft from Waiting Approval state.'))
+                raise UserError('Chi co the tra ve du thao tu trang thai cho phe duyet.')
             rec.state = 'draft'
 
     def action_approve(self):
         for rec in self:
             if not self.env.user.has_group('purchase_request_custom.group_manager'):
-                raise UserError(_('Only managers can approve requests.'))
+                raise UserError('Chi quan ly moi co the phe duyet yeu cau.')
             if rec.state != 'wait':
-                raise UserError(_('You can only approve from Waiting Approval state.'))
+                raise UserError('Chi co the phe duyet tu trang thai cho phe duyet.')
             rec.state = 'approved'
             rec.date_approve = fields.Date.today()
 
     def action_reject(self):
         for rec in self:
             if not self.env.user.has_group('purchase_request_custom.group_manager'):
-                raise UserError(_('Only managers can reject requests.'))
+                raise UserError('Chi quan ly moi co the tu choi yeu cau.')
             if rec.state != 'wait':
-                raise UserError(_('You can only reject from Waiting Approval state.'))
+                raise UserError('Chi co the tu choi tu trang thai cho phe duyet.')
         return {
-            'name': _('Reject Request'),
+            'name': 'Tu choi yeu cau',
             'type': 'ir.actions.act_window',
             'res_model': 'purchase.request.reject.wizard',
             'view_mode': 'form',
@@ -172,24 +172,15 @@ class PurchaseRequest(models.Model):
     def action_export_excel(self):
         self.ensure_one()
         if self.state != 'approved':
-            raise UserError(_('You can only export Excel when the request is Approved.'))
+            raise UserError('Chi co the xuat Excel khi phieu da duoc phe duyet.')
 
         wb = openpyxl.Workbook()
         ws = wb.active
-        ws.title = _('Request Lines')
-        headers = [
-            _('No.'),
-            _('Product Name'),
-            _('Quantity'),
-            _('Unit of Measure'),
-            _('Unit Price'),
-            _('Amount'),
-        ]
+        ws.title = 'Chi tiet yeu cau'
+        headers = ['STT', 'Ten San pham', 'So luong', 'Don vi tinh', 'Don gia', 'Thanh tien']
         ws.append(headers)
-
-        for col_idx, _header in enumerate(headers, start=1):
+        for col_idx, _ in enumerate(headers, start=1):
             ws.cell(row=1, column=col_idx).font = openpyxl.styles.Font(bold=True)
-
         for row_idx, line in enumerate(self.request_line_ids, start=2):
             qty_export = line.qty_approve if line.qty_approve != 0 else line.qty
             ws.append([
@@ -200,7 +191,6 @@ class PurchaseRequest(models.Model):
                 line.price_unit,
                 qty_export * line.price_unit,
             ])
-
         for col in ws.columns:
             max_length = 0
             col_letter = col[0].column_letter
@@ -208,11 +198,9 @@ class PurchaseRequest(models.Model):
                 if cell.value:
                     max_length = max(max_length, len(str(cell.value)))
             ws.column_dimensions[col_letter].width = min(max_length + 2, 40)
-
         fp = io.BytesIO()
         wb.save(fp)
         fp.seek(0)
-
         date_str = self.date_approve or fields.Date.today()
         filename = 'YCMH_%s_%s.xlsx' % (self.name, date_str)
         attachment = self.env['ir.attachment'].create({
@@ -222,7 +210,6 @@ class PurchaseRequest(models.Model):
             'res_model': self._name,
             'res_id': self.id,
         })
-
         return {
             'type': 'ir.actions.act_url',
             'url': '/web/content/%d?download=true' % attachment.id,

@@ -18,6 +18,7 @@ Người dùng và quản lý có thể xử lý trọn vẹn quy trình yêu c�
 - ✓ Phase 1 (Core Data & Access Foundation): Module `purchase_request_custom` với `purchase.request`, `purchase.request.line`, sequence PR00001, defaults (user/date/department/approver), computed totals, delete guard, và security groups + record rules (SECU-01/SECU-02)
 - ✓ Phase 3 (Line Pricing, Totals & Write Guardrails): `_onchange_product_id` auto-fill uom_id + vendor price; `create()`/`write()`/`unlink()` ORM overrides enforcing state/role restrictions (LINE-01 through LINE-06, DATA-07, CONS-03, SECU-04)
 - ✓ Phase 4 (PRD-Aligned User Interface): Menu hierarchy, tree+form views với statusbar, role-gated workflow buttons, Many2one restrictions, inline editable lines, required fields, và layout bám Picture1 (VIEW-01 through VIEW-07)
+- ✓ Phase 5 (Approved-State Excel Export): `action_export_excel()` method với openpyxl → ir.attachment → download URL, button "Xuat Excel" gated by approved state, dual-layer (UI + server) enforcement (EXPO-01 through EXPO-03)
 
 ### Active
 
@@ -26,7 +27,7 @@ Người dùng và quản lý có thể xử lý trọn vẹn quy trình yêu c�
 - [x] Hoàn thiện giao diện theo PRD và ảnh mẫu: menu, list/form, statusbar, inline editable line, hạn chế create/edit/open Many2one — Phase 4 complete (VIEW-01..VIEW-07)
 - [ ] Áp dụng đầy đủ ràng buộc nghiệp vụ: quyền xóa phiếu, quyền thêm/xóa/sửa line theo trạng thái
 - [ ] Hoàn thiện logic nghiệp vụ chi tiết: sequence PR00001, default phòng ban/người yêu cầu, approver theo phòng ban, tổng số lượng/tổng tiền, lấy giá gần nhất từ vendor pricelist
-- [ ] Bổ sung tính năng xuất Excel khi phiếu ở trạng thái `approved`
+- [x] Bổ sung tính năng xuất Excel khi phiếu ở trạng thái `approved` — Phase 5 complete (EXPO-01..EXPO-03)
 
 ### Out of Scope
 
@@ -77,4 +78,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-26 after Phase 04 completion*
+*Last updated: 2026-03-26 after Phase 05 completion — MILESTONE v1.0 COMPLETE*
