@@ -1,0 +1,193 @@
+# Translation for purchase_request_custom
+msgid ""
+msgstr ""
+"Project-Id-Version: purchase_request_custom 16.0\n"
+"POT-Creation-Date: 2026-03-27 00:00+0000\n"
+"PO-Revision-Date: 2026-03-27 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Purchase Request"
+msgstr "Yêu cầu mua hàng"
+
+msgid "Request Code"
+msgstr "Mã yêu cầu"
+
+msgid "Department"
+msgstr "Phòng ban"
+
+msgid "Requester"
+msgstr "Người yêu cầu"
+
+msgid "Approver"
+msgstr "Người phê duyệt"
+
+msgid "Request Date"
+msgstr "Ngày yêu cầu"
+
+msgid "Approval Date"
+msgstr "Ngày phê duyệt"
+
+msgid "Rejection Reason"
+msgstr "Lý do từ chối"
+
+msgid "Rejected By"
+msgstr "Người từ chối"
+
+msgid "Rejected Date"
+msgstr "Ngày từ chối"
+
+msgid "Description"
+msgstr "Mô tả"
+
+msgid "Status"
+msgstr "Trạng thái"
+
+msgid "Draft"
+msgstr "Dự thảo"
+
+msgid "Waiting Approval"
+msgstr "Chờ phê duyệt"
+
+msgid "Approved"
+msgstr "Đã phê duyệt"
+
+msgid "Rejected"
+msgstr "Từ chối"
+
+msgid "Request Lines"
+msgstr "Chi tiết yêu cầu"
+
+msgid "Total Quantity"
+msgstr "Tổng số lượng"
+
+msgid "Total Amount"
+msgstr "Tổng tiền"
+
+msgid "You are not allowed to delete requests outside Draft state."
+msgstr "Bạn không được phép xóa ở trạng thái khác dự thảo."
+
+msgid "You can only submit requests from Draft state."
+msgstr "Chỉ có thể gửi yêu cầu từ trạng thái dự thảo."
+
+msgid "Please add at least one request line before submitting."
+msgstr "Vui lòng thêm ít nhất một dòng chi tiết trước khi gửi yêu cầu."
+
+msgid "You can only return to Draft from Waiting Approval state."
+msgstr "Chỉ có thể trả về dự thảo từ trạng thái chờ phê duyệt."
+
+msgid "Only managers can approve requests."
+msgstr "Chỉ quản lý mới có thể phê duyệt yêu cầu."
+
+msgid "You can only approve from Waiting Approval state."
+msgstr "Chỉ có thể phê duyệt từ trạng thái chờ phê duyệt."
+
+msgid "Only managers can reject requests."
+msgstr "Chỉ quản lý mới có thể từ chối yêu cầu."
+
+msgid "You can only reject from Waiting Approval state."
+msgstr "Chỉ có thể từ chối từ trạng thái chờ phê duyệt."
+
+msgid "Reject Request"
+msgstr "Từ chối yêu cầu"
+
+msgid "You can only export Excel when the request is Approved."
+msgstr "Chỉ có thể xuất Excel khi phiếu đã được phê duyệt."
+
+msgid "No."
+msgstr "STT"
+
+msgid "Product Name"
+msgstr "Tên sản phẩm"
+
+msgid "Quantity"
+msgstr "Số lượng"
+
+msgid "Unit of Measure"
+msgstr "Đơn vị tính"
+
+msgid "Unit Price"
+msgstr "Đơn giá"
+
+msgid "Amount"
+msgstr "Thành tiền"
+
+msgid "Purchase Request Line"
+msgstr "Chi tiết yêu cầu mua hàng"
+
+msgid "Purchase Request"
+msgstr "Yêu cầu mua hàng"
+
+msgid "Product"
+msgstr "Sản phẩm"
+
+msgid "Requested Quantity"
+msgstr "Số lượng yêu cầu"
+
+msgid "Approved Quantity"
+msgstr "Số lượng phê duyệt"
+
+msgid "You can only add lines when the request is in Draft state."
+msgstr "Chỉ có thể thêm dòng chi tiết khi yêu cầu ở trạng thái dự thảo."
+
+msgid "You can only delete lines when the request is in Draft state."
+msgstr "Chỉ có thể xóa dòng chi tiết khi yêu cầu ở trạng thái dự thảo."
+
+msgid "Only managers can edit request lines during approval."
+msgstr "Chỉ quản lý mới có thể sửa dòng chi tiết khi đang chờ phê duyệt."
+
+msgid "Only the Approved Quantity field can be edited during the approval process."
+msgstr "Chỉ được sửa trường Số lượng phê duyệt trong quá trình chờ phê duyệt."
+
+msgid "You can only edit request lines when the request is in Draft state."
+msgstr "Chỉ có thể sửa dòng chi tiết khi yêu cầu ở trạng thái dự thảo."
+
+msgid "Purchase Request Rejection Wizard"
+msgstr "Wizard từ chối yêu cầu mua hàng"
+
+msgid "Request"
+msgstr "Yêu cầu"
+
+msgid "Please enter a rejection reason."
+msgstr "Vui lòng nhập lý do từ chối."
+
+msgid "Submit Request"
+msgstr "Gửi yêu cầu"
+
+msgid "Return to Draft"
+msgstr "Quay lại"
+
+msgid "Approve"
+msgstr "Phê duyệt"
+
+msgid "Reject"
+msgstr "Từ chối"
+
+msgid "Export Excel"
+msgstr "Xuất Excel"
+
+msgid "Describe the request..."
+msgstr "Mô tả yêu cầu..."
+
+msgid "Purchase Requests"
+msgstr "Yêu cầu mua hàng"
+
+msgid "Request Lines"
+msgstr "Chi tiết yêu cầu"
+
+msgid "Purchase Request Management"
+msgstr "Quản lý yêu cầu mua hàng"
+
+msgid "Enter rejection reason..."
+msgstr "Nhập lý do từ chối..."
+
+msgid "Confirm"
+msgstr "Xác nhận"
+
+msgid "Cancel"
+msgstr "Hủy"
