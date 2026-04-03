@@ -8,7 +8,7 @@
         <field name="arch" type="xml">
 
             <xpath expr="//notebook" position="inside">
-                <page name="customer_requests" string="Nhu cầu khách hàng">
+                <page name="customer_requests" string="Customer Requests">
                     <div class="oe_button_box" name="request_button_box">
                         <button
                             name="%(action_crm_customer_request_import_wizard)d"
@@ -41,7 +41,7 @@
                         </form>
                     </field>
 
-                    <group col="4" string="Tổng hợp">
+                    <group col="4" string="Summary">
                         <field name="total_request_qty" readonly="1" force_save="1" />
                         <field name="request_total_value" readonly="1" force_save="1" />
                     </group>

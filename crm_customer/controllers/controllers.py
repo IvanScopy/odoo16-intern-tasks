@@ -1,30 +1,31 @@
 from datetime import datetime
 
-from odoo import fields
+from odoo import fields, _
 from odoo import http
 from odoo.http import request
 
+
 class CrmLeadApi(http.Controller):
-    @http.route('/api/crm/lead', type='json', auth='public', methods=['POST'], csrf=False, cors='*')
+    @http.route('/api/crm/lead', type='json', auth='user', methods=['POST'], csrf=False, cors='*')
     def create_lead(self, **kwargs):
-        json_data= http.request.jsonrequest
-        
-        errors= []
+        json_data = http.request.jsonrequest
+
+        errors = []
         if not json_data.get('partner_name'):
-            errors.append('partner_name bat buoc')
+            errors.append(_('partner_name is required'))
         if not json_data.get('email_from'):
-            errors.append('email_from la bat buoc')
+            errors.append(_('email_from is required'))
 
         if errors:
-            return{
+            return {
                 'success': False,
-                'message': 'Validation error',
-                'errors': errors
+                'message': _('Validation error'),
+                'errors': errors,
             }
-        
+
         try:
-            lead_vals= {
-                'name': json_data.get('partner_name', 'lead tu APi'),
+            lead_vals = {
+                'name': json_data.get('partner_name', _('Lead from API')),
                 'type': 'lead',
                 'partner_name': json_data.get('partner_name'),
                 'contact_name': json_data.get('contact_name', ''),
@@ -38,13 +39,13 @@ class CrmLeadApi(http.Controller):
                     deadline = datetime.strptime(
                         json_data['date_deadline'], '%Y-%m-%d'
                     ).date()
-                    lead_vals['date_deadline']=deadline
+                    lead_vals['date_deadline'] = deadline
                 except ValueError:
                     return {
                         'success': False,
-                        'message': f"Sai định dạng date_deadline: '{json_data['date_deadline']}'. Dùng YYYY-MM-DD."
+                        'message': _("Invalid date_deadline format: '%s'. Use YYYY-MM-DD.") % json_data['date_deadline'],
                     }
-            
+
             lead = request.env['crm.lead'].sudo().create(lead_vals)
 
             requests_to_create = []
@@ -53,8 +54,8 @@ class CrmLeadApi(http.Controller):
                 if not product_code:
                     continue
 
-                product = request.env['product.product'].sudo().search([
-                    ('default_code', '=', str(product_code))
+                product = request.env['product.template'].sudo().search([
+                    ('default_code', '=', str(product_code)),
                 ], limit=1)
 
                 req_date = fields.Date.today()
@@ -81,10 +82,10 @@ class CrmLeadApi(http.Controller):
                 'success': True,
                 'lead_id': lead.id,
                 'lead_name': lead.name,
-                'message': "lead dc tao"
+                'message': _('Lead created successfully'),
             }
         except Exception as e:
             return {
                 'success': False,
-                'message': f'er: {str(e)}'
+                'message': _("Error: %s") % str(e),
             }

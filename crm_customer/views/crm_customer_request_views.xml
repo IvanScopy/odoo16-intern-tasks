@@ -5,7 +5,7 @@
         <field name="name">crm.customer.request.tree.readonly</field>
         <field name="model">crm.customer.request</field>
         <field name="arch" type="xml">
-            <tree create="false" edit="false" delete="false">  
+            <tree create="false" edit="false" delete="false">
                 <field name="product_id" options="{'no_open': True}" />
                 <field name="opportunity_id" options="{'no_open': True}" />
                 <field name="date" />
@@ -41,7 +41,7 @@
         <field name="name">crm.customer.request.tree</field>
         <field name="model">crm.customer.request</field>
         <field name="arch" type="xml">
-            <tree >
+            <tree>
                 <field name="product_id" options="{'no_open': True}"/>
                 <field name="date"/>
                 <field name="qty"/>
@@ -56,7 +56,7 @@
         <field name="name">crm.customer.request.form</field>
         <field name="model">crm.customer.request</field>
         <field name="arch" type="xml">
-            <form string="Nhu cầu khách hàng">
+            <form string="Customer Request">
                 <sheet>
                     <group>
                         <field name="product_id" options="{'no_open': True}"/>
@@ -73,19 +73,15 @@
     </record>
 
     <record id="action_crm_customer_request_readonly" model="ir.actions.act_window">
-        <field name="name">Quản lý nhu cầu</field>
+        <field name="name">Customer Requests</field>
         <field name="res_model">crm.customer.request</field>
         <field name="view_mode">tree,form</field>
-        <field name="view_ids" eval="[
-            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_crm_customer_request_tree_readonly')}),
-            (0, 0, {'view_mode': 'form', 'view_id': ref('view_crm_customer_request_form_readonly')})
-        ]"/>
+        <field name="view_id" ref="view_crm_customer_request_tree_readonly"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
-                Chưa có nhu cầu nào.
+                No customer requests yet.
             </p>
         </field>
     </record>
 
 </odoo>
-

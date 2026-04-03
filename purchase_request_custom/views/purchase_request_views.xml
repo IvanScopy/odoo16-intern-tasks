@@ -5,13 +5,13 @@
         <field name="name">purchase.request.tree</field>
         <field name="model">purchase.request</field>
         <field name="arch" type="xml">
-            <tree>
+            <tree decoration-info="state == 'draft'" decoration-success="state == 'approved'" decoration-danger="state == 'cancel'">
                 <field name="name"/>
                 <field name="date"/>
                 <field name="request_id"/>
                 <field name="department_id"/>
                 <field name="approver_id"/>
-                <field name="state"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'approved'" decoration-warning="state == 'wait'" decoration-danger="state == 'cancel'"/>
                 <field name="total_qty"/>
                 <field name="total_amount"/>
             </tree>
@@ -25,111 +25,123 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <!-- Statusbar showing all states in order -->
-                    <field name="state" widget="statusbar" statusbar_visible="draft,wait,approved,cancel"/>
+                    <!-- Statusbar -->
+                    <field name="state" widget="statusbar"
+                        statusbar_visible="draft,wait,approved,cancel"/>
 
-                    <!-- Gui yeu cau - visible to User+Manager when draft -->
+                    <!-- Trình phê duyệt - User+Manager, draft -->
                     <button
                         name="action_submit"
                         type="object"
-                        string="Gui yeu cau"
+                        string="Trình phê duyệt"
                         class="oe_highlight"
                         groups="purchase_request_custom.group_user,purchase_request_custom.group_manager"
                         attrs="{'invisible': [('state', '!=', 'draft')]}"
                     />
 
-                    <!-- Quay lai - visible to User+Manager when wait -->
-                    <button
-                        name="action_return_to_draft"
-                        type="object"
-                        string="Quay lai"
-                        groups="purchase_request_custom.group_user,purchase_request_custom.group_manager"
-                        attrs="{'invisible': [('state', '!=', 'wait')]}"
-                    />
-
-                    <!-- Phe duyet - Manager only, when wait -->
-                    <button
-                        name="action_approve"
-                        type="object"
-                        string="Phe duyet"
-                        class="oe_highlight"
-                        groups="purchase_request_custom.group_manager"
-                        attrs="{'invisible': [('state', '!=', 'wait')]}"
-                    />
-
-                    <!-- Tu choi - Manager only, when wait -->
-                    <button
-                        name="action_reject"
-                        type="object"
-                        string="Tu choi"
-                        groups="purchase_request_custom.group_manager"
-                        attrs="{'invisible': [('state', '!=', 'wait')]}"
-                    />
-
-                    <!-- Xuat Excel - visible only when approved -->
+                    <!-- Xuất excel - User+Manager, approved -->
                     <button
                         name="action_export_excel"
                         type="object"
-                        string="Xuat Excel"
+                        string="Xuất excel"
                         class="oe_highlight"
                         groups="purchase_request_custom.group_user,purchase_request_custom.group_manager"
                         attrs="{'invisible': [('state', '!=', 'approved')]}"
                     />
+
+                    <!-- Quay lại - User+Manager, wait -->
+                    <button
+                        name="action_return_to_draft"
+                        type="object"
+                        string="Quay lại"
+                        groups="purchase_request_custom.group_user,purchase_request_custom.group_manager"
+                        attrs="{'invisible': [('state', '!=', 'wait')]}"
+                    />
+
+                    <!-- Phê duyệt - Manager only, wait -->
+                    <button
+                        name="action_approve"
+                        type="object"
+                        string="Phê duyệt"
+                        class="oe_highlight"
+                        groups="purchase_request_custom.group_manager"
+                        attrs="{'invisible': [('state', '!=', 'wait')]}"
+                    />
+
+                    <!-- Từ chối - Manager only, wait -->
+                    <button
+                        name="action_reject"
+                        type="object"
+                        string="Từ chối"
+                        groups="purchase_request_custom.group_manager"
+                        attrs="{'invisible': [('state', '!=', 'wait')]}"
+                    />
                 </header>
 
                 <sheet>
-                    <!-- Request information block -->
-                    <group name="group_info">
-                        <group name="group_left">
-                            <field name="name" readonly="1"/>
-                            <field name="date" required="1"/>
+                    <!-- Title block -->
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" placeholder="Số phiếu"/>
+                        </h1>
+                    </div>
+
+                    <!-- Main content: left info + right description -->
+                    <group>
+                        <group name="group_left" string="Thông tin phiếu yêu cầu">
+                            <field name="date" required="1"
+                                attrs="{'readonly': [('state', 'in', ['approved', 'cancel'])]}"/>
                             <field name="request_id" required="1"
-                                options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+                                options="{'no_create': True, 'no_create_edit': True}"
+                                attrs="{'readonly': [('state', 'in', ['approved', 'cancel'])]}"/>
                             <field name="department_id" required="1"
-                                options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+                                options="{'no_create': True, 'no_create_edit': True}"
+                                attrs="{'readonly': [('state', 'in', ['approved', 'cancel'])]}"/>
                             <field name="approver_id"
-                                options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+                                options="{'no_create': True, 'no_create_edit': True}"
+                                attrs="{'readonly': [('state', 'in', ['approved', 'cancel'])]}"/>
                         </group>
-                        <group name="group_right">
-                            <field name="description" nolabel="1" placeholder="Mo ta yeu cau..."/>
-                        </group>
-                    </group>
-
-                    <!-- Line details block with editable one2many -->
-                    <group name="group_lines">
-                        <field name="request_line_ids" mode="tree" context="{'form_view_ref': False}">
-                            <tree editable="bottom">
-                                <field name="product_id" required="1"
-                                    options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"
-                                    attrs="{'readonly': [('parent.state', '!=', 'draft')]}"/>
-                                <field name="uom_id" required="1"
-                                    options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"
-                                    attrs="{'readonly': [('parent.state', '!=', 'draft')]}"/>
-                                <field name="qty" required="1"
-                                    attrs="{'readonly': [('parent.state', '!=', 'draft')]}"/>
-                                <!-- qty_approve: Manager editable in wait state, User readonly always -->
-                                <field name="qty_approve" groups="purchase_request_custom.group_manager"
-                                    attrs="{'readonly': [('parent.state', '!=', 'wait')]}"/>
-                                <field name="qty_approve" groups="purchase_request_custom.group_user"
-                                    readonly="1"/>
-                                <field name="price_unit"
-                                    attrs="{'readonly': [('parent.state', '!=', 'draft')]}"/>
-                                <field name="total" readonly="1"/>
-                            </tree>
-                        </field>
-                    </group>
-
-                    <!-- Totals -->
-                    <group name="group_totals" col="2">
-                        <group/>
-                        <group>
-                            <field name="total_qty" readonly="1"/>
-                            <field name="total_amount" readonly="1"/>
+                        <group name="group_right" string="Mô tả">
+                            <field name="description" nolabel="1" placeholder="Mô tả yêu cầu mua hàng..."
+                                attrs="{'readonly': [('state', 'in', ['approved', 'cancel'])]}"/>
                         </group>
                     </group>
 
-                    <!-- Rejection info block: visible only when canceled -->
-                    <group name="group_rejection_info" attrs="{'invisible': [('state', '!=', 'cancel')]}">
+                    <!-- Separator -->
+                    <separator string="Chi tiết sản phẩm"/>
+
+                    <!-- Line items table -->
+                    <field name="request_line_ids" mode="tree" context="{'form_view_ref': False}">
+                        <tree editable="bottom">
+                            <field name="product_id" required="1"
+                                options="{'no_create': True, 'no_create_edit': True}"
+                                attrs="{'readonly': [('parent.state', '!=', 'draft')]}"/>
+                            <field name="qty" required="1"
+                                attrs="{'readonly': [('parent.state', '!=', 'draft')]}"/>
+                            <field name="uom_id" required="1"
+                                options="{'no_create': True, 'no_create_edit': True}"
+                                attrs="{'readonly': [('parent.state', '!=', 'draft')]}"/>
+                            <field name="price_unit"
+                                attrs="{'readonly': [('parent.state', '!=', 'draft')]}"/>
+                            <field name="total" readonly="1"/>
+                        </tree>
+                    </field>
+
+                    <!-- Separator -->
+                    <separator/>
+
+                    <!-- Totals block -->
+                    <group col="4">
+                        <group colspan="2"/>
+                        <group colspan="2" string="Tổng cộng" class="oe_right">
+                            <field name="total_qty" readonly="1" nolabel="1"/>
+                            <field name="total_amount" readonly="1" nolabel="1"/>
+                        </group>
+                    </group>
+
+                    <!-- Rejection info - visible when canceled -->
+                    <group name="group_rejection_info" string="Thông tin từ chối"
+                        attrs="{'invisible': [('state', '!=', 'cancel')]}">
                         <group>
                             <field name="rejection_reason" readonly="1"/>
                             <field name="rejecter_id" readonly="1"/>
@@ -143,7 +155,7 @@
 
     <!-- Update action to use the new tree and form view -->
     <record id="action_purchase_request" model="ir.actions.act_window">
-        <field name="name">Yeu cau mua hang</field>
+        <field name="name">Purchase Requests</field>
         <field name="res_model">purchase.request</field>
         <field name="view_mode">tree,form</field>
         <field name="view_ids" eval="[(5, 0, 0),

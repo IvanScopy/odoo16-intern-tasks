@@ -4,18 +4,18 @@
         <field name="name">purchase.request.reject.wizard.form</field>
         <field name="model">purchase.request.reject.wizard</field>
         <field name="arch" type="xml">
-            <form string="Tu choi yeu cau">
+            <form string="Từ chối yêu cầu">
                 <group>
                     <group>
                         <field name="request_id" readonly="1"/>
                     </group>
                     <group>
-                        <field name="reason" placeholder="Nhap ly do tu choi..."/>
+                        <field name="reason" placeholder="Nhập lý do từ chối..."/>
                     </group>
                 </group>
                 <footer>
-                    <button name="action_confirm_reject" string="Xac nhan" type="object" class="btn-primary"/>
-                    <button string="Huy" special="cancel" class="btn-secondary"/>
+                    <button name="action_confirm_reject" string="Xác nhận" type="object" class="btn-primary"/>
+                    <button string="Hủy" special="cancel" class="btn-secondary"/>
                 </footer>
             </form>
         </field>

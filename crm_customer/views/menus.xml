@@ -3,10 +3,9 @@
 
     <menuitem
         id="menu_crm_customer_request"
-        name="Quan ly nhu cau"
+        name="Customer Requests"
         action="action_crm_customer_request_readonly"
         parent="crm.crm_menu_sales"
         sequence="2"/>
-</odoo>
 
-<!-- cần xem lại chư hiểu rõ lắm many2one nói chung là tương tác model đồng thời chưa hiểu luồng view cho lắm  -->
+</odoo>
